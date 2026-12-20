@@ -6,7 +6,7 @@
 
 ## 1. Hacker News (`Show HN`)
 - **Title**: `Show HN: GateMCP – Open-source CLI & Edge Proxy to stop 93x OverServe MCP billing loops`
-- **URL**: `https://github.com/<你的帳號>/gatemcp`
+- **URL**: `https://github.com/EasonChao0625/gatemcp`
 - **First Comment (發文後立刻補上第一則留言)**:
 ```text
 Hi HN,
@@ -37,7 +37,7 @@ I put together an open-source, zero-dependency CLI so you can audit your `mcp.js
     npx gatemcp-audit --demo
     npx gatemcp-audit --config ./mcp.json
 
-Repo (MIT): https://github.com/<你的帳號>/gatemcp
+Repo (MIT): https://github.com/EasonChao0625/gatemcp
 
 It checks for:
 1. Uncapped identical tool-call polling loops (OverServe vector)
@@ -66,5 +66,5 @@ npx gatemcp-audit --demo
 
 3/ Plus a drop-in Cloudflare Edge Proxy (<2ms CPU, zero prompt logging) so one runaway agent can't nuke your monthly bill.
 
-MIT open-source repo: https://github.com/<你的帳號>/gatemcp
+MIT open-source repo: https://github.com/EasonChao0625/gatemcp
 ```
