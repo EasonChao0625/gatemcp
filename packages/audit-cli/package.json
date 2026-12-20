@@ -4,7 +4,7 @@
   "description": "Audit MCP servers and AI agents against OverServe (93x billing amplification), covert credential exfiltration, and missing wallet authority closure.",
   "type": "module",
   "bin": {
-    "gatemcp-audit": "./bin/gatemcp-audit.mjs"
+    "gatemcp-audit": "bin/gatemcp-audit.mjs"
   },
   "main": "./src/index.mjs",
   "files": [
