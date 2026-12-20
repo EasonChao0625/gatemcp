@@ -18,11 +18,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          registry-url: "https://registry.npmjs.org"
       - name: Run CLI tests
         run: npm run test:cli
-      - name: Publish to npm (Trusted Publishing OIDC + Provenance)
+      - name: Publish to npm via Trusted Publishing (OIDC + Provenance)
         working-directory: packages/audit-cli
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: npm publish --provenance --access public
