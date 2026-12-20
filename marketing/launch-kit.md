@@ -19,6 +19,8 @@ I built GateMCP to make it trivial to test and mitigate both:
 - `npx gatemcp-audit --demo` spins up two local mock MCP servers (vulnerable vs. protected) so you can see the OverServe loop burst & secret redaction in 3 seconds, zero dependencies.
 - `packages/edge-proxy` is a lightweight Cloudflare Worker (<2ms CPU, zero prompt logging) that fingerprints repeated polling loops across changing JSON-RPC IDs, scrubs leaked API/wallet keys in RAM, enforces payment authority-closure bounds (arXiv:2611.24989), and emits SHA-256 hash-chain receipts.
 
+Live demo & interactive 93.88x billing calculator: https://gatemcp-landing.pages.dev
+npm package: https://www.npmjs.com/package/gatemcp-audit
 The CLI and core proxy are MIT open-source. Would love brutal feedback from anyone running MCP servers in production—especially around false-positive thresholds for legitimate long-running polling tools.
 ```
 
