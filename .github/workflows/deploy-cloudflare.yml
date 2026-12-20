@@ -27,6 +27,17 @@ jobs:
             echo "Skipping Worker deploy: Cloudflare secrets not configured yet (Step 3)."
             exit 0
           fi
+          SUB=$(curl -sS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain" | jq -r '.result.subdomain // empty')
+          if [ -z "$SUB" ]; then
+            echo "Registering free workers.dev subdomain..."
+            curl -sS -X PUT \
+              -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+              -H "Content-Type: application/json" \
+              -d '{"subdomain":"gatemcp-eason"}' \
+              "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain"
+            echo ""
+          fi
           npx wrangler@4 deploy
 
       - name: Deploy Landing Page to Cloudflare Pages
