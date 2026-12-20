@@ -1,0 +1,15 @@
+{
+  "name": "gatemcp-edge-proxy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Workers Edge Circuit Breaker, OverServe Loop Blocker, Secret Egress Scrubber, and x402 Audit Gateway.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

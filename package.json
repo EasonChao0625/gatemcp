@@ -1,0 +1,15 @@
+{
+  "name": "gatemcp-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "GateMCP: OverServe 93x billing-attack circuit breaker, MCP credential egress firewall, and x402 audit gateway.",
+  "scripts": {
+    "test": "node --test packages/audit-cli/test/*.test.mjs packages/edge-proxy/test/*.test.mjs",
+    "demo": "node packages/audit-cli/bin/gatemcp-audit.mjs --demo",
+    "test:cli": "node --test packages/audit-cli/test/*.test.mjs",
+    "test:proxy": "node --test packages/edge-proxy/test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  }
+}

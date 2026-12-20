@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — GateMCP</title>
+  <style>body{font-family:Inter,system-ui,sans-serif;max-width:780px;margin:40px auto;padding:0 20px;background:#090d16;color:#e5e7eb;line-height:1.7}a{color:#38bdf8}h1,h2{color:#fff}</style>
+</head>
+<body>
+  <p><a href="./index.html">← Back to GateMCP</a></p>
+  <h1>Zero-Logging Privacy Policy</h1>
+  <p>Last updated: December 20, 2026</p>
+  <h2>1. Zero Prompt &amp; Payload Retention</h2>
+  <p>GateMCP inspects MCP JSON-RPC payloads exclusively in ephemeral Cloudflare Workers edge memory (RAM) for secret redaction and loop fingerprinting. We <strong>never</strong> store raw prompts, tool arguments, or upstream responses on disk or in logs.</p>
+  <h2>2. Minimal Data We Store</h2>
+  <ul>
+    <li><strong>Account &amp; Billing</strong>: Customer email, active plan tier, and hashed/random API key identifiers provided by our Merchant of Record.</li>
+    <li><strong>Counters &amp; Cryptographic Receipts</strong>: Aggregated request counts, blocked loop counts, redaction counts, and SHA-256 audit hash-chain receipts containing zero payload plaintext.</li>
+  </ul>
+  <h2>3. Data Deletion</h2>
+  <p>Email <a href="mailto:support@gatemcp.dev">support@gatemcp.dev</a> at any time to request immediate deletion of your API keys and account email.</p>
+</body>
+</html>

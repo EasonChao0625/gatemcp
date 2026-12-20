@@ -1,0 +1,16 @@
+name: Daily Health Probe
+
+on:
+  schedule:
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check live GateMCP Edge Proxy health
+        if: ${{ vars.GATEMCP_HEALTH_URL != '' }}
+        run: |
+          curl -fsS "${{ vars.GATEMCP_HEALTH_URL }}" | grep -q '"status":"ok"'
+          echo "GateMCP Edge Proxy healthy."

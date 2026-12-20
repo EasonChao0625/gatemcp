@@ -1,0 +1,19 @@
+name = "gatemcp-proxy"
+main = "src/index.mjs"
+compatibility_date = "2026-12-01"
+
+# Hard safety caps to guarantee $0 billing during free validation phase
+[vars]
+GLOBAL_DAILY_REQUEST_CAP = "85000"
+DEFAULT_MAX_IDENTICAL_CALLS = "4"
+LOOP_WINDOW_SECONDS = "60"
+X402_PRICE_MICRO_USDC = "15000"
+X402_NETWORK = "base"
+X402_USDC_CONTRACT = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+X402_FACILITATOR_URL = "https://x402.org/facilitator"
+SUPPORT_EMAIL = "support@gatemcp.dev"
+
+# Uncomment and fill KV namespace ID once created via `wrangler kv namespace create GATEMCP_KV`
+# [[kv_namespaces]]
+# binding = "GATEMCP_KV"
+# id = "REPLACE_WITH_KV_NAMESPACE_ID"
