@@ -38,4 +38,5 @@ jobs:
             echo "Skipping Pages deploy: Cloudflare secrets not configured yet (Step 3)."
             exit 0
           fi
-          npx wrangler@4 pages deploy apps/landing --project-name=gatemcp-landing
+          npx wrangler@4 pages project create gatemcp-landing --production-branch=main || true
+          npx wrangler@4 pages deploy apps/landing --project-name=gatemcp-landing --branch=main
