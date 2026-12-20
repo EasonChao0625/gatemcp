@@ -6,7 +6,7 @@ description: Audit any MCP server manifest or tool list for OverServe 93x billin
 # GateMCP x402 Security Audit Skill
 
 ## Endpoint Contract
-- **URL**: `POST https://proxy.gatemcp.dev/v1/audit/x402`
+- **URL**: `POST https://gatemcp-proxy.gatemcp-eason.workers.dev/v1/audit/x402`
 - **Pricing**: Fixed `$0.015` USDC (`15000` micro-USDC) on Base Mainnet (`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`)
 - **Idempotency Guarantee**: Include header `Idempotency-Key: <unique-hash>`. Retries within 300 seconds return the cached audit result with `X-GateMCP-Idempotent-Hit: true` at `$0` extra charge.
 

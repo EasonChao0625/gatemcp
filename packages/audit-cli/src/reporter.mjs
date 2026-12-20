@@ -95,9 +95,9 @@ export function formatReport({ title, findings, metrics = null, useColor = true 
   lines.push('');
   if (score < 90) {
     lines.push(`${c.cyan}  Quick Fix (1-Line Integration):${c.reset}`);
-    lines.push(`  Route your MCP endpoint through GateMCP Edge Proxy (Free: 100k req/day):`);
-    lines.push(`  ${c.bold}MCP_BASE_URL=https://proxy.gatemcp.dev/v1/mcp${c.reset}`);
-    lines.push(`  ${c.dim}Docs & Cloud Guardrails: https://gatemcp.dev${c.reset}`);
+    lines.push(`  Route your MCP endpoint through GateMCP Edge Proxy (Free: 5,000 req/day):`);
+    lines.push(`  ${c.bold}MCP_BASE_URL=https://gatemcp-proxy.gatemcp-eason.workers.dev/v1/mcp${c.reset}`);
+    lines.push(`  ${c.dim}Docs & Cloud Guardrails: https://gatemcp-landing.pages.dev${c.reset}`);
   }
   lines.push(`${c.cyan}============================================================${c.reset}`);
 
