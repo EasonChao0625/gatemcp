@@ -27,6 +27,23 @@ test('GET /v1/health returns healthy zero-logging status', async () => {
   assert.equal(body.zeroLogging, true);
 });
 
+test('OPTIONS /v1/signup returns 204 with null body and valid CORS headers', async () => {
+  const worker = createWorkerHandler({ store: createMemoryStore() });
+  const res = await worker.fetch(
+    new Request('https://proxy.gatemcp.dev/v1/signup', {
+      method: 'OPTIONS',
+      headers: {
+        origin: 'https://gatemcp-landing.pages.dev',
+        'access-control-request-method': 'POST',
+      },
+    })
+  );
+  assert.equal(res.status, 204);
+  assert.equal(await res.text(), '');
+  assert.equal(res.headers.get('access-control-allow-origin'), '*');
+  assert.ok(res.headers.get('access-control-allow-methods').includes('POST'));
+});
+
 test('POST /v1/mcp blocks OverServe loop after 4 identical calls and scrubs leaked secrets with hash-chain receipts', async () => {
   const store = createMemoryStore();
   let upstreamCalls = 0;

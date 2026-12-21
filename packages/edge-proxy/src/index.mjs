@@ -17,15 +17,20 @@ import { handleCreemWebhook, generateApiKey } from './billing.mjs';
 const defaultMemStore = createMemoryStore();
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+const CORS_HEADERS = {
+  'access-control-allow-origin': '*',
+  'access-control-allow-headers':
+    'content-type, x-gatemcp-key, x-gatemcp-upstream, x-gatemcp-session, x-gatemcp-fail-open, x-payment, idempotency-key',
+  'access-control-allow-methods': 'GET, POST, OPTIONS',
+  'access-control-max-age': '86400',
+};
+
 function jsonRes(obj, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(obj), {
     status,
     headers: {
       'content-type': 'application/json',
-      'access-control-allow-origin': '*',
-      'access-control-allow-headers':
-        'content-type, x-gatemcp-key, x-gatemcp-upstream, x-gatemcp-session, x-gatemcp-fail-open, x-payment, idempotency-key',
-      'access-control-allow-methods': 'GET, POST, OPTIONS',
+      ...CORS_HEADERS,
       ...extraHeaders,
     },
   });
@@ -186,7 +191,7 @@ export function createWorkerHandler(deps = {}) {
   return {
     async fetch(request, env = {}) {
       if (request.method === 'OPTIONS') {
-        return jsonRes({ ok: true }, 204);
+        return new Response(null, { status: 204, headers: CORS_HEADERS });
       }
 
       const store = deps.store || env.GATEMCP_KV || defaultMemStore;
