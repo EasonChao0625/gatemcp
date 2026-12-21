@@ -3,6 +3,7 @@ import {
   scrubSecrets,
   checkAuthorityClosure,
   createAuditReceipt,
+  sha256Hex,
 } from './security.mjs';
 import {
   createMemoryStore,
@@ -11,9 +12,10 @@ import {
   getTenantStats,
 } from './limits.mjs';
 import { verifyX402Payment, cacheX402IdempotentResult } from './x402.mjs';
-import { handleCreemWebhook } from './billing.mjs';
+import { handleCreemWebhook, generateApiKey } from './billing.mjs';
 
 const defaultMemStore = createMemoryStore();
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function jsonRes(obj, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(obj), {
@@ -78,6 +80,106 @@ function runInstantAudit(payload) {
 }
 
 /**
+ * 24/7 Self-Serve Free API Key Provisioning + Pro/Team Lead Capture.
+ * Stores persistent records in Cloudflare KV (`GATEMCP_KV`) with per-IP anti-spam protection.
+ */
+async function handleSelfServeSignup(request, store, url) {
+  const ip = request.headers.get('cf-connecting-ip') || 'anon-local';
+  const day = new Date().toISOString().slice(0, 10);
+  const ipSignups = await incrementCounter(store, `signup:ip:${ip}:${day}`, 86400);
+  if (ipSignups > 5) {
+    return jsonRes({ error: 'Too many signup requests from this IP today. Please try again tomorrow.' }, 429);
+  }
+
+  let body = {};
+  try {
+    body = await request.json();
+  } catch {
+    return jsonRes({ error: 'Request body must be valid JSON.' }, 400);
+  }
+
+  const email = String(body.email || '').trim().toLowerCase();
+  if (!EMAIL_RE.test(email) || email.length > 160) {
+    return jsonRes({ error: 'Please enter a valid work or developer email address.' }, 400);
+  }
+
+  const rawInterest = String(body.planInterest || 'free').toLowerCase();
+  const planInterest = ['free', 'pro', 'team'].includes(rawInterest) ? rawInterest : 'free';
+  const useCase = String(body.useCase || '').trim().slice(0, 240);
+
+  // Idempotent lookup: reuse existing key if this email already registered
+  let apiKey = await store.get(`email:${email}`);
+  let isNew = false;
+
+  if (!apiKey) {
+    isNew = true;
+    apiKey = generateApiKey('gmcp_free_');
+    const tenantRecord = {
+      tenantId: email,
+      email,
+      plan: 'free',
+      planInterest,
+      useCase,
+      active: true,
+      createdAt: new Date().toISOString(),
+    };
+    await store.put(`apikey:${apiKey}`, JSON.stringify(tenantRecord));
+    await store.put(`email:${email}`, apiKey);
+    await incrementCounter(store, 'metrics:total_signups', 31536000);
+  } else {
+    const rawRec = await store.get(`apikey:${apiKey}`);
+    if (rawRec) {
+      const rec = JSON.parse(rawRec);
+      rec.planInterest = planInterest;
+      if (useCase) rec.useCase = useCase;
+      rec.updatedAt = new Date().toISOString();
+      await store.put(`apikey:${apiKey}`, JSON.stringify(rec));
+    }
+  }
+
+  // Persist structured lead record for Pro / Team / Free visibility in Cloudflare KV
+  const emailHash = (await sha256Hex(email)).slice(0, 12);
+  const leadKey = `lead:${planInterest}:${day}:${emailHash}`;
+  const existingLead = await store.get(leadKey);
+  await store.put(
+    leadKey,
+    JSON.stringify({
+      email,
+      planInterest,
+      useCase,
+      apiKeyPrefix: `${apiKey.slice(0, 14)}...`,
+      recordedAt: new Date().toISOString(),
+    })
+  );
+
+  if (!existingLead) {
+    if (planInterest === 'pro') {
+      await incrementCounter(store, 'metrics:pro_leads', 31536000);
+    } else if (planInterest === 'team') {
+      await incrementCounter(store, 'metrics:team_leads', 31536000);
+    }
+  }
+
+  const proxyEndpoint = `${url.origin}/v1/mcp`;
+  return jsonRes(
+    {
+      ok: true,
+      isNew,
+      apiKey,
+      plan: 'free',
+      planInterest,
+      dailyLimit: 5000,
+      endpoint: proxyEndpoint,
+      message:
+        planInterest === 'free'
+          ? 'Your Free GateMCP API key is active immediately (5,000 req/day).'
+          : `Your ${planInterest.toUpperCase()} early-access request is saved! You can start protecting your MCP endpoints immediately with your active Free key below (5,000 req/day).`,
+    },
+    isNew ? 201 : 200
+  );
+}
+
+/**
  * Creates a testable Cloudflare Worker handler with injectable store, fetch, x402 verifier, and email sender.
  */
 export function createWorkerHandler(deps = {}) {
@@ -96,10 +198,30 @@ export function createWorkerHandler(deps = {}) {
         return jsonRes({
           status: 'ok',
           service: 'gatemcp-edge-proxy',
-          version: '0.1.0',
+          version: '0.2.0',
           zeroLogging: true,
+          kvConnected: Boolean(deps.store || env.GATEMCP_KV),
           timestamp: new Date().toISOString(),
         });
+      }
+
+      // 1b. Privacy-safe Aggregate Public Metrics (zero PII, lets owner verify traction anytime)
+      if (url.pathname === '/v1/public/metrics' && request.method === 'GET') {
+        const totalSignups = Number((await store.get('metrics:total_signups')) || '0');
+        const proLeads = Number((await store.get('metrics:pro_leads')) || '0');
+        const teamLeads = Number((await store.get('metrics:team_leads')) || '0');
+        return jsonRes({
+          status: 'ok',
+          totalSignups,
+          proLeads,
+          teamLeads,
+          kvConnected: Boolean(deps.store || env.GATEMCP_KV),
+        });
+      }
+
+      // 1c. 24/7 Self-Serve Free API Key + Pro/Team Lead Capture
+      if (url.pathname === '/v1/signup' && request.method === 'POST') {
+        return handleSelfServeSignup(request, store, url);
       }
 
       // 2. Creem.io Billing Webhook (Zero-Touch Provisioning)
@@ -288,7 +410,7 @@ export function createWorkerHandler(deps = {}) {
         }
       }
 
-      return jsonRes({ error: 'Not Found', docs: 'https://gatemcp.dev' }, 404);
+      return jsonRes({ error: 'Not Found', docs: 'https://gatemcp-landing.pages.dev' }, 404);
     },
   };
 }

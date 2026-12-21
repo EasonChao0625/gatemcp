@@ -17,16 +17,18 @@ jobs:
       - name: Run tests before deploy
         run: npm test
 
-      - name: Deploy GateMCP Edge Proxy Worker
+      - name: Deploy GateMCP Edge Proxy Worker (with Free KV auto-provisioning)
         working-directory: packages/edge-proxy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "Skipping Worker deploy: Cloudflare secrets not configured yet (Step 3)."
+            echo "Skipping Worker deploy: Cloudflare secrets not configured yet."
             exit 0
           fi
+
+          # 1. Ensure free workers.dev subdomain exists
           SUB=$(curl -sS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
             "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain" | jq -r '.result.subdomain // empty')
           if [ -z "$SUB" ]; then
@@ -38,6 +40,29 @@ jobs:
               "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain"
             echo ""
           fi
+
+          # 2. Ensure free Cloudflare KV namespace (GATEMCP_KV) exists for persistent API keys & leads
+          KV_ID=$(curl -sS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/storage/kv/namespaces?per_page=100" \
+            | jq -r '.result[]? | select(.title=="GATEMCP_KV") | .id' | head -n 1)
+
+          if [ -z "$KV_ID" ]; then
+            echo "Creating free Cloudflare KV namespace GATEMCP_KV..."
+            KV_ID=$(curl -sS -X POST \
+              -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+              -H "Content-Type: application/json" \
+              -d '{"title":"GATEMCP_KV"}' \
+              "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/storage/kv/namespaces" \
+              | jq -r '.result.id // empty')
+          fi
+
+          if [ -n "$KV_ID" ]; then
+            echo "Binding persistent KV namespace GATEMCP_KV ($KV_ID)..."
+            printf '\n[[kv_namespaces]]\nbinding = "GATEMCP_KV"\nid = "%s"\n' "$KV_ID" >> wrangler.toml
+          else
+            echo "Warning: Could not resolve GATEMCP_KV id; deploying with in-memory fallback."
+          fi
+
           npx wrangler@4 deploy
 
       - name: Deploy Landing Page to Cloudflare Pages
@@ -46,7 +71,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "Skipping Pages deploy: Cloudflare secrets not configured yet (Step 3)."
+            echo "Skipping Pages deploy: Cloudflare secrets not configured yet."
             exit 0
           fi
           npx wrangler@4 pages project create gatemcp-landing --production-branch=main || true

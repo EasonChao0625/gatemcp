@@ -18,6 +18,7 @@
       --amber: #fbbf24;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -33,24 +34,25 @@
     }
     .logo { font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; }
     .logo span { color: var(--accent); }
-    nav { display: flex; gap: 20px; align-items: center; font-size: 0.92rem; }
+    nav { display: flex; gap: 18px; align-items: center; font-size: 0.92rem; flex-wrap: wrap; }
     .btn {
       display: inline-block; padding: 10px 18px; border-radius: 8px;
       font-weight: 600; cursor: pointer; border: 1px solid transparent; transition: 0.15s;
+      font-size: 0.94rem;
     }
     .btn-primary { background: var(--accent); color: #031525; }
     .btn-primary:hover { filter: brightness(1.1); }
     .btn-outline { border-color: var(--border); color: var(--text); background: var(--panel); }
     .btn-outline:hover { border-color: var(--accent); }
-    .hero { padding: 72px 0 48px; text-align: center; }
+    .hero { padding: 68px 0 42px; text-align: center; }
     .badge {
       display: inline-block; padding: 4px 12px; border-radius: 999px;
       background: rgba(56, 189, 248, 0.12); color: var(--accent);
       font-size: 0.82rem; font-weight: 600; margin-bottom: 18px;
     }
-    h1 { font-size: clamp(2.1rem, 4.5vw, 3.4rem); line-height: 1.12; margin: 0 0 18px; letter-spacing: -0.03em; }
+    h1 { font-size: clamp(2.1rem, 4.5vw, 3.35rem); line-height: 1.12; margin: 0 0 18px; letter-spacing: -0.03em; }
     .subtitle { max-width: 720px; margin: 0 auto 28px; color: var(--muted); font-size: 1.08rem; }
-    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 32px; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
     .cmd-box {
       display: inline-flex; align-items: center; gap: 12px;
       background: #030712; border: 1px solid var(--border); border-radius: 10px;
@@ -60,21 +62,22 @@
       background: #1f2937; color: var(--text); border: none; border-radius: 6px;
       padding: 4px 10px; cursor: pointer; font-size: 0.8rem;
     }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; margin: 48px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; margin: 44px 0; }
     .card {
       background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 24px;
     }
-    .card h3 { margin-top: 0; font-size: 1.1rem; }
+    .card h3 { margin-top: 8px; font-size: 1.1rem; }
     .card p { color: var(--muted); font-size: 0.94rem; }
     .tag { font-size: 0.75rem; font-family: monospace; color: var(--amber); }
-    .calc-panel {
+    .calc-panel, .signup-panel {
       background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
-      padding: 28px; margin: 48px 0;
+      padding: 28px; margin: 44px 0;
     }
+    .signup-panel { border-color: rgba(56, 189, 248, 0.45); box-shadow: 0 0 36px rgba(56, 189, 248, 0.08); }
     .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-top: 18px; }
     .stat-box { background: #0b1120; border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
     .stat-val { font-size: 1.8rem; font-weight: 800; }
-    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin: 36px 0 64px; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 18px; margin: 36px 0 48px; }
     .price-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; }
     .price-card.featured { border-color: var(--accent); box-shadow: 0 0 28px rgba(56, 189, 248, 0.14); }
     .price { font-size: 2rem; font-weight: 800; margin: 10px 0; }
@@ -84,6 +87,19 @@
     pre {
       background: #030712; border: 1px solid var(--border); border-radius: 10px;
       padding: 16px; overflow-x: auto; font-size: 0.85rem; color: #e5e7eb;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 18px 0; }
+    input[type="email"], input[type="text"], select {
+      width: 100%; padding: 11px 14px; border-radius: 8px; border: 1px solid var(--border);
+      background: #030712; color: var(--text); font-size: 0.95rem;
+    }
+    .result-box {
+      display: none; margin-top: 18px; padding: 18px; border-radius: 10px;
+      background: rgba(52, 211, 153, 0.08); border: 1px solid rgba(52, 211, 153, 0.4);
+    }
+    .error-box {
+      display: none; margin-top: 14px; padding: 12px 16px; border-radius: 8px;
+      background: rgba(248, 113, 113, 0.1); border: 1px solid rgba(248, 113, 113, 0.4); color: #fecaca;
     }
     footer {
       border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted);
@@ -99,18 +115,19 @@
         <a href="#features">Security</a>
         <a href="#calculator">93x Calculator</a>
         <a href="#pricing">Pricing</a>
-        <a href="https://github.com/EasonChao0625/gatemcp" class="btn btn-outline">GitHub CLI</a>
+        <a href="#get-key" class="btn btn-primary" style="padding:7px 14px;">Get Free API Key</a>
+        <a href="https://github.com/EasonChao0625/gatemcp" class="btn btn-outline" style="padding:7px 14px;">GitHub CLI</a>
       </nav>
     </header>
 
     <section class="hero">
-      <div class="badge">Grounded in Nov–Dec 2026 Research: OverServe (2611.14808) & MCP Forensics (2612.02513)</div>
+      <div class="badge">Grounded in Nov–Dec 2026 Research: OverServe (2611.14808) &amp; MCP Forensics (2612.02513)</div>
       <h1>Stop 93x Agent Billing Attacks &amp;<br />Silent MCP Secret Leaks in 1 Line.</h1>
       <p class="subtitle">
         One malicious tenant can amplify your SaaS AI agent bill by <strong>93.88x</strong> without tripping standard MCP scanners, while agent logs miss <strong>99.2%</strong> of credential exfiltration. GateMCP sits at the Cloudflare Edge (&lt;2ms CPU) with zero prompt logging.
       </p>
       <div class="cta-row">
-        <a href="#pricing" class="btn btn-primary">Start Free (5,000 req/day)</a>
+        <a href="#get-key" onclick="selectPlan('free')" class="btn btn-primary">Get Instant Free API Key (5k req/day)</a>
         <a href="#quickstart" class="btn btn-outline">1-Line Proxy Setup</a>
       </div>
       <div class="cmd-box">
@@ -160,16 +177,6 @@
       </div>
     </section>
 
-    <section id="quickstart" style="margin: 48px 0;">
-      <h2>Drop-In 1-Line Edge Integration</h2>
-      <pre><code>curl -X POST https://gatemcp-proxy.gatemcp-eason.workers.dev/v1/mcp \
-  -H "Content-Type: application/json" \
-  -H "X-GateMCP-Key: gmcp_live_your_key" \
-  -H "X-GateMCP-Upstream: https://your-mcp-server.example.com/mcp" \
-  -H "X-GateMCP-Fail-Open: true" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"check_status","arguments":{"job":"42"}}}'</code></pre>
-    </section>
-
     <section id="pricing">
       <h2 style="text-align:center;">Simple, Transparent Pricing (7-Day Unconditional Refund)</h2>
       <div class="pricing-grid">
@@ -182,7 +189,7 @@
             <li>OverServe loop breaker</li>
             <li>Zero-Logging secret scrubber</li>
           </ul>
-          <a href="#quickstart" class="btn btn-outline" style="text-align:center;">Use Free Now</a>
+          <a href="#get-key" onclick="selectPlan('free')" class="btn btn-outline" style="text-align:center;">Get Instant Free Key</a>
         </div>
         <div class="price-card featured">
           <h3>Pro</h3>
@@ -192,9 +199,9 @@
             <li>Custom loop &amp; spend caps</li>
             <li>Weekly "Dollars Saved" report</li>
             <li>Tamper-evident SHA-256 receipts</li>
-            <li>Instant API key email delivery</li>
+            <li>Instant API key delivery</li>
           </ul>
-          <a href="mailto:support@gatemcp.dev?subject=GateMCP%20Pro%20Early%20Access" class="btn btn-primary" style="text-align:center;">Start Pro ($29/mo)</a>
+          <a href="#get-key" onclick="selectPlan('pro')" class="btn btn-primary" style="text-align:center;">Request Pro ($29/mo)</a>
         </div>
         <div class="price-card">
           <h3>Team</h3>
@@ -205,7 +212,7 @@
             <li>Slack / Webhook live alerts</li>
             <li>Priority rule updates</li>
           </ul>
-          <a href="mailto:support@gatemcp.dev?subject=GateMCP%20Team%20Access" class="btn btn-outline" style="text-align:center;">Start Team ($99/mo)</a>
+          <a href="#get-key" onclick="selectPlan('team')" class="btn btn-outline" style="text-align:center;">Request Team ($99/mo)</a>
         </div>
         <div class="price-card">
           <h3>x402 Agent API</h3>
@@ -216,25 +223,65 @@
             <li>5-min Idempotency guarantee</li>
             <li>Built for autonomous AI buyers</li>
           </ul>
-          <a href="#quickstart" class="btn btn-outline" style="text-align:center;">View x402 Spec</a>
+          <a href="https://github.com/EasonChao0625/gatemcp/blob/main/SKILL.md" class="btn btn-outline" style="text-align:center;">View x402 Spec</a>
         </div>
       </div>
     </section>
 
+    <section id="get-key" class="signup-panel">
+      <div class="tag">24/7 INSTANT SELF-SERVE PROVISIONING</div>
+      <h2 style="margin:6px 0 8px;">Get Your Working GateMCP API Key in 1 Second</h2>
+      <p style="color:var(--muted); margin:0 0 14px;">
+        Enter your email to generate an active Free key (5,000 req/day) immediately—no credit card required. Selecting Pro ($29/mo) or Team ($99/mo) also reserves priority onboarding while letting you test live right away.
+      </p>
+      <form id="signup-form">
+        <div class="form-grid">
+          <input type="email" id="signup-email" required placeholder="you@company.com" />
+          <select id="signup-plan">
+            <option value="free">Free Tier ($0/mo — 5,000 req/day instant)</option>
+            <option value="pro">Pro Tier ($29/mo — 500k req/day + instant Free key)</option>
+            <option value="team">Team Tier ($99/mo — 5M req/day + instant Free key)</option>
+          </select>
+          <input type="text" id="signup-usecase" placeholder="Optional: MCP framework / stack (e.g. Claude, Cursor)" />
+        </div>
+        <button type="submit" id="signup-btn" class="btn btn-primary">Generate Instant API Key</button>
+      </form>
+      <div id="signup-error" class="error-box"></div>
+      <div id="signup-result" class="result-box">
+        <div style="font-weight:700; color:var(--green); margin-bottom:8px;" id="result-msg"></div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+          <code id="issued-key" style="background:#030712; padding:8px 12px; border-radius:6px; border:1px solid var(--border); font-size:0.95rem;"></code>
+          <button type="button" class="btn btn-outline" style="padding:6px 12px; font-size:0.84rem;" onclick="navigator.clipboard.writeText(document.getElementById('issued-key').innerText); this.innerText='Copied Key!'">Copy Key</button>
+        </div>
+        <pre style="margin:0;"><code id="issued-curl"></code></pre>
+      </div>
+    </section>
+
+    <section id="quickstart" style="margin: 44px 0;">
+      <h2>Drop-In 1-Line Edge Integration</h2>
+      <pre><code>curl -X POST https://gatemcp-proxy.gatemcp-eason.workers.dev/v1/mcp \
+  -H "Content-Type: application/json" \
+  -H "X-GateMCP-Key: gmcp_free_your_key" \
+  -H "X-GateMCP-Upstream: https://your-mcp-server.example.com/mcp" \
+  -H "X-GateMCP-Fail-Open: true" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"check_status","arguments":{"job":"42"}}}'</code></pre>
+    </section>
+
     <footer>
       <div>© 2026 GateMCP. Zero-Logging Edge Security for MCP &amp; AI Agents.</div>
-      <div style="display:flex; gap:18px;">
+      <div style="display:flex; gap:18px; flex-wrap:wrap;">
         <a href="./terms.html">Terms of Service</a>
         <a href="./privacy.html">Privacy Policy</a>
         <a href="./refund.html">7-Day Refund Policy</a>
-        <a href="mailto:support@gatemcp.dev">support@gatemcp.dev</a>
+        <a href="https://github.com/EasonChao0625/gatemcp/issues">Support / GitHub Issues</a>
       </div>
     </footer>
   </div>
 
   <script>
+    const PROXY_BASE = 'https://gatemcp-proxy.gatemcp-eason.workers.dev';
     const slider = document.getElementById('spend-slider');
-    const update = () => {
+    const updateCalc = () => {
       const base = Number(slider.value);
       const exposed = Math.round(base * 93.88);
       const saved = exposed - base;
@@ -243,8 +290,55 @@
       document.getElementById('capped-val').textContent = '$' + base + ' / mo capped';
       document.getElementById('saved-val').textContent = '$' + saved.toLocaleString();
     };
-    slider.addEventListener('input', update);
-    update();
+    slider.addEventListener('input', updateCalc);
+    updateCalc();
+
+    window.selectPlan = (plan) => {
+      document.getElementById('signup-plan').value = plan;
+      setTimeout(() => document.getElementById('signup-email').focus(), 250);
+    };
+
+    document.getElementById('signup-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('signup-btn');
+      const errBox = document.getElementById('signup-error');
+      const resBox = document.getElementById('signup-result');
+      errBox.style.display = 'none';
+      resBox.style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = 'Generating key...';
+
+      try {
+        const resp = await fetch(`${PROXY_BASE}/v1/signup`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            email: document.getElementById('signup-email').value.trim(),
+            planInterest: document.getElementById('signup-plan').value,
+            useCase: document.getElementById('signup-usecase').value.trim(),
+          }),
+        });
+        const data = await resp.json();
+        if (!resp.ok || !data.ok) {
+          throw new Error(data.error || 'Could not generate key. Please try again.');
+        }
+        document.getElementById('result-msg').textContent = data.message;
+        document.getElementById('issued-key').textContent = data.apiKey;
+        document.getElementById('issued-curl').textContent =
+`curl -X POST ${data.endpoint} \\
+  -H "Content-Type: application/json" \\
+  -H "X-GateMCP-Key: ${data.apiKey}" \\
+  -H "X-GateMCP-Upstream: https://your-mcp-server.example.com/mcp" \\
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'`;
+        resBox.style.display = 'block';
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Generate Instant API Key';
+      }
+    });
   </script>
 </body>
 </html>

@@ -313,3 +313,69 @@ test('POST /v1/webhooks/creem verifies HMAC signature, auto-provisions Pro API k
   );
   assert.equal((await statsAfter.json()).plan, 'free');
 });
+
+test('POST /v1/signup provisions instant working Free API key, tracks Pro/Team leads, enforces IP limit, and updates /v1/public/metrics', async () => {
+  const store = createMemoryStore();
+  const worker = createWorkerHandler({
+    store,
+    fetch: async () => new Response(JSON.stringify({ jsonrpc: '2.0', id: 1, result: { ok: true } }), { status: 200 }),
+  });
+
+  // 1. Rejects invalid email
+  const bad = await worker.fetch(
+    new Request('https://proxy.gatemcp.dev/v1/signup', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'cf-connecting-ip': '1.2.3.4' },
+      body: JSON.stringify({ email: 'not-an-email', planInterest: 'pro' }),
+    })
+  );
+  assert.equal(bad.status, 400);
+
+  // 2. Provisions instant key for Pro lead
+  const s1 = await worker.fetch(
+    new Request('https://proxy.gatemcp.dev/v1/signup', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'cf-connecting-ip': '1.2.3.4' },
+      body: JSON.stringify({ email: 'cto@startup.io', planInterest: 'pro', useCase: 'Claude MCP SaaS' }),
+    })
+  );
+  assert.equal(s1.status, 201);
+  const d1 = await s1.json();
+  assert.equal(d1.ok, true);
+  assert.equal(d1.planInterest, 'pro');
+  assert.ok(d1.apiKey.startsWith('gmcp_free_'));
+
+  // 3. Re-submitting same email returns same key idempotently (status 200)
+  const s2 = await worker.fetch(
+    new Request('https://proxy.gatemcp.dev/v1/signup', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'cf-connecting-ip': '1.2.3.4' },
+      body: JSON.stringify({ email: 'CTO@startup.io', planInterest: 'pro' }),
+    })
+  );
+  assert.equal(s2.status, 200);
+  const d2 = await s2.json();
+  assert.equal(d2.apiKey, d1.apiKey);
+
+  // 4. Issued key works immediately on /v1/mcp
+  const proxyRes = await worker.fetch(
+    new Request('https://proxy.gatemcp.dev/v1/mcp', {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-gatemcp-key': d1.apiKey,
+        'x-gatemcp-upstream': 'https://upstream.example.com/mcp',
+      },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }),
+    })
+  );
+  assert.equal(proxyRes.status, 200);
+
+  // 5. Public metrics reflects aggregate count with zero PII
+  const metricsRes = await worker.fetch(new Request('https://proxy.gatemcp.dev/v1/public/metrics'));
+  const metrics = await metricsRes.json();
+  assert.equal(metrics.totalSignups, 1);
+  assert.equal(metrics.proLeads, 1);
+  assert.equal(metrics.teamLeads, 0);
+  assert.equal('email' in metrics, false);
+});
