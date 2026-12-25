@@ -7,6 +7,7 @@
 [![CI](https://github.com/EasonChao0625/gatemcp/actions/workflows/ci.yml/badge.svg)](https://github.com/EasonChao0625/gatemcp/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/gatemcp-audit)](https://www.npmjs.com/package/gatemcp-audit)
 [![Glama MCP](https://glama.ai/mcp/servers/EasonChao0625/gatemcp/badge)](https://glama.ai/mcp/servers/EasonChao0625/gatemcp)
+[![MCP Security Audit: Grade A](https://gatemcp-proxy.gatemcp-eason.workers.dev/v1/badge?grade=A&score=100)](https://gatemcp-landing.pages.dev/zh-TW/)
 [![Zero Dependencies](https://img.shields.io/badge/CLI-zero--dependencies-blue)](#快速開始)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 

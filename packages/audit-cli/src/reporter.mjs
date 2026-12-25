@@ -45,7 +45,21 @@ export function estimateOverServeExposure(findings, baselineMonthlyUsd = 25) {
   };
 }
 
-export function formatReport({ title, findings, metrics = null, useColor = true }) {
+export function formatBadgeMarkdown({
+  score,
+  grade,
+  baseUrl = 'https://gatemcp-proxy.gatemcp-eason.workers.dev',
+  targetUrl = 'https://gatemcp-landing.pages.dev',
+}) {
+  const safeGrade = ['A', 'B', 'C', 'D', 'F'].includes(String(grade).toUpperCase())
+    ? String(grade).toUpperCase()
+    : 'A';
+  const safeScore = Math.max(0, Math.min(100, Math.round(Number(score) || 0)));
+  const imgUrl = `${baseUrl}/v1/badge?grade=${encodeURIComponent(safeGrade)}&score=${safeScore}`;
+  return `[![MCP Security Audit: Grade ${safeGrade}](${imgUrl})](${targetUrl})`;
+}
+
+export function formatReport({ title, findings, metrics = null, useColor = true, includeBadge = false }) {
   const c = useColor
     ? ANSI
     : Object.fromEntries(Object.keys(ANSI).map((k) => [k, '']));
@@ -92,6 +106,7 @@ export function formatReport({ title, findings, metrics = null, useColor = true 
     }
   }
 
+  const badgeMarkdown = formatBadgeMarkdown({ score, grade });
   lines.push('');
   if (score < 90) {
     lines.push(`${c.cyan}  Quick Fix (1-Line Integration):${c.reset}`);
@@ -99,7 +114,12 @@ export function formatReport({ title, findings, metrics = null, useColor = true 
     lines.push(`  ${c.bold}MCP_BASE_URL=https://gatemcp-proxy.gatemcp-eason.workers.dev/v1/mcp${c.reset}`);
     lines.push(`  ${c.dim}Docs & Cloud Guardrails: https://gatemcp-landing.pages.dev${c.reset}`);
   }
+  if (includeBadge || score >= 75) {
+    lines.push('');
+    lines.push(`${c.green}  Add this Security Badge to your README.md:${c.reset}`);
+    lines.push(`  ${badgeMarkdown}`);
+  }
   lines.push(`${c.cyan}============================================================${c.reset}`);
 
-  return { text: lines.join('\n'), score, grade, exposure };
+  return { text: lines.join('\n'), score, grade, exposure, badgeMarkdown };
 }

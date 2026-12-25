@@ -44,6 +44,21 @@ test('OPTIONS /v1/signup returns 204 with null body and valid CORS headers', asy
   assert.ok(res.headers.get('access-control-allow-methods').includes('POST'));
 });
 
+test('GET /v1/badge returns cacheable sanitized SVG security badge', async () => {
+  const worker = createWorkerHandler({ store: createMemoryStore() });
+  const res = await worker.fetch(
+    new Request('https://proxy.gatemcp.dev/v1/badge?grade=a&score=100&label=my%3Cscript%3Emcp')
+  );
+  assert.equal(res.status, 200);
+  assert.ok(res.headers.get('content-type').includes('image/svg+xml'));
+  assert.ok(res.headers.get('cache-control').includes('max-age=3600'));
+  const svg = await res.text();
+  assert.ok(svg.includes('<svg'));
+  assert.ok(svg.includes('Grade A (100)'));
+  assert.ok(!svg.includes('<script>'), 'label must be XML-escaped');
+  assert.ok(svg.includes('&lt;script&gt;'));
+});
+
 test('POST /v1/mcp blocks OverServe loop after 4 identical calls and scrubs leaked secrets with hash-chain receipts', async () => {
   const store = createMemoryStore();
   let upstreamCalls = 0;

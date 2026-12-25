@@ -184,6 +184,56 @@ async function handleSelfServeSignup(request, store, url) {
   );
 }
 
+function escapeXml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function renderSecurityBadgeSvg({ grade = 'A', score = null, label = 'gatemcp-audit' }) {
+  const cleanGrade = ['A', 'B', 'C', 'D', 'F'].includes(String(grade).toUpperCase())
+    ? String(grade).toUpperCase()
+    : 'A';
+  const cleanLabel = escapeXml(String(label || 'gatemcp-audit').slice(0, 28));
+  const numScore = score !== null && score !== '' ? Number(score) : null;
+  const hasScore = Number.isFinite(numScore) && numScore >= 0 && numScore <= 100;
+  const valueText = hasScore ? `Grade ${cleanGrade} (${Math.round(numScore)})` : `Grade ${cleanGrade}`;
+  const color =
+    cleanGrade === 'A'
+      ? '#10b981'
+      : cleanGrade === 'B'
+        ? '#22c55e'
+        : cleanGrade === 'C'
+          ? '#f59e0b'
+          : cleanGrade === 'D'
+            ? '#f97316'
+            : '#ef4444';
+
+  const leftWidth = Math.max(76, cleanLabel.length * 7 + 16);
+  const rightWidth = Math.max(72, valueText.length * 6.8 + 16);
+  const totalWidth = leftWidth + rightWidth;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${totalWidth}" height="20" role="img" aria-label="${cleanLabel}: ${valueText}">
+  <linearGradient id="s" x2="0" y2="100%">
+    <stop offset="0" stop-color="#bbb" stop-opacity=".1"/>
+    <stop offset="1" stop-opacity=".1"/>
+  </linearGradient>
+  <clipPath id="r"><rect width="${totalWidth}" height="20" rx="3" fill="#fff"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="${leftWidth}" height="20" fill="#1f2937"/>
+    <rect x="${leftWidth}" width="${rightWidth}" height="20" fill="${color}"/>
+    <rect width="${totalWidth}" height="20" fill="url(#s)"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+    <text x="${(leftWidth / 2).toFixed(1)}" y="14">${cleanLabel}</text>
+    <text x="${(leftWidth + rightWidth / 2).toFixed(1)}" y="14" font-weight="bold">${valueText}</text>
+  </g>
+</svg>`;
+}
+
 /**
  * Creates a testable Cloudflare Worker handler with injectable store, fetch, x402 verifier, and email sender.
  */
@@ -203,10 +253,27 @@ export function createWorkerHandler(deps = {}) {
         return jsonRes({
           status: 'ok',
           service: 'gatemcp-edge-proxy',
-          version: '0.2.0',
+          version: '0.3.0',
           zeroLogging: true,
           kvConnected: Boolean(deps.store || env.GATEMCP_KV),
           timestamp: new Date().toISOString(),
+        });
+      }
+
+      // 1a. Dynamic README Security Badge (viral backlink loop)
+      if (url.pathname === '/v1/badge' && request.method === 'GET') {
+        const svg = renderSecurityBadgeSvg({
+          grade: url.searchParams.get('grade') || 'A',
+          score: url.searchParams.get('score'),
+          label: url.searchParams.get('label') || 'gatemcp-audit',
+        });
+        return new Response(svg, {
+          status: 200,
+          headers: {
+            'content-type': 'image/svg+xml; charset=utf-8',
+            'cache-control': 'public, max-age=3600',
+            'access-control-allow-origin': '*',
+          },
         });
       }
 

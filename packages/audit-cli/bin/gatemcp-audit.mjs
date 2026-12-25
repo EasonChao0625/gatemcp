@@ -3,6 +3,7 @@ import {
   scanConfigFile,
   probeEndpoint,
   startDemoServers,
+  formatBadgeMarkdown,
   formatReport,
   computeScore,
 } from '../src/index.mjs';
@@ -11,6 +12,7 @@ function parseArgs(argv) {
   const args = {
     demo: false,
     json: false,
+    badge: false,
     help: false,
     config: null,
     url: null,
@@ -20,6 +22,7 @@ function parseArgs(argv) {
     const a = argv[i];
     if (a === '--demo') args.demo = true;
     else if (a === '--json') args.json = true;
+    else if (a === '--badge') args.badge = true;
     else if (a === '--help' || a === '-h') args.help = true;
     else if (a === '--config' || a === '-c') args.config = argv[++i];
     else if (a === '--url' || a === '-u') args.url = argv[++i];
@@ -30,7 +33,7 @@ function parseArgs(argv) {
 
 function printHelp() {
   console.log(`
-GateMCP Audit CLI (v0.1.0)
+GateMCP Audit CLI (v0.2.0) — OverServe & MCP Security Audit
 Audit MCP servers against OverServe (arXiv:2611.14808), covert credential exfiltration (arXiv:2612.02513), and missing authority closure (arXiv:2611.24989).
 
 Usage:
@@ -40,6 +43,7 @@ Usage:
 
 Options:
   --burst <n>   Number of identical status-poll calls to probe (default: 15)
+  --badge       Print a copy-paste README.md security badge snippet
   --json        Output machine-readable JSON report
   -h, --help    Show this help message
 `);
@@ -107,10 +111,12 @@ async function main() {
   }
 
   if (args.json) {
+    const scoreInfo = computeScore(allFindings);
     console.log(
       JSON.stringify(
         {
-          ...computeScore(allFindings),
+          ...scoreInfo,
+          badgeMarkdown: formatBadgeMarkdown(scoreInfo),
           metrics: liveMetrics,
           findings: allFindings,
         },
@@ -123,6 +129,7 @@ async function main() {
       title: args.url || args.config,
       findings: allFindings,
       metrics: liveMetrics,
+      includeBadge: args.badge,
     });
     console.log(report.text);
     if (report.score < 70) {

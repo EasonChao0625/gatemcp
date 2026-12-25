@@ -6,6 +6,8 @@ import {
   startDemoServers,
   computeScore,
   estimateOverServeExposure,
+  formatBadgeMarkdown,
+  formatReport,
 } from '../src/index.mjs';
 
 test('scanManifestObject detects hardcoded secrets, unpinned npx, Build B poisoning, and missing authority closure', () => {
@@ -73,4 +75,15 @@ test('live probe distinguishes vulnerable MCP server (Grade F) from GateMCP-prot
   } finally {
     await demo.close();
   }
+});
+
+test('formatBadgeMarkdown generates clean backlink badge and passing report includes it', () => {
+  const md = formatBadgeMarkdown({ score: 100, grade: 'a' });
+  assert.equal(
+    md,
+    '[![MCP Security Audit: Grade A](https://gatemcp-proxy.gatemcp-eason.workers.dev/v1/badge?grade=A&score=100)](https://gatemcp-landing.pages.dev)'
+  );
+  const report = formatReport({ title: 'Clean Server', findings: [], useColor: false });
+  assert.ok(report.text.includes('Add this Security Badge to your README.md:'));
+  assert.ok(report.text.includes(md));
 });
