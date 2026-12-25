@@ -1,5 +1,7 @@
 # GateMCP
 
+**English** | [繁體中文](./README.zh-TW.md)
+
 **Stop 93x OverServe Billing Attacks & Silent MCP Credential Leaks in 1 Line.**
 
 [![CI](https://github.com/EasonChao0625/gatemcp/actions/workflows/ci.yml/badge.svg)](https://github.com/EasonChao0625/gatemcp/actions/workflows/ci.yml)

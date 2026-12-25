@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>隱私權政策 — GateMCP</title>
+  <style>body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;max-width:780px;margin:40px auto;padding:0 20px;background:#090d16;color:#e5e7eb;line-height:1.75}a{color:#38bdf8}h1,h2{color:#fff}</style>
+</head>
+<body>
+  <p><a href="./index.html">← 返回 GateMCP 首頁</a> · <a href="../privacy.html">English Version</a></p>
+  <h1>零日誌隱私權政策（Zero-Logging Privacy Policy）</h1>
+  <p>最後更新日期：2026 年 12 月 25 日</p>
+  <h2>1. 零 Prompt 與內容留存</h2>
+  <p>GateMCP 僅在 Cloudflare Workers 邊緣節點的暫存記憶體（RAM）中即時檢查 MCP JSON-RPC 封包，用於敏感金鑰遮蔽與迴圈指紋計算。我們<strong>絕不</strong>在磁碟或日誌中儲存任何原始 Prompt、工具參數或上游回應內容。</p>
+  <h2>2. 我們僅儲存之最少必要資訊</h2>
+  <ul>
+    <li><strong>帳號與計費資訊</strong>：註冊 Email、目前方案等級、以及隨機生成的 API Key 識別資料。</li>
+    <li><strong>統計計數與加密收據</strong>：總請求次數、已阻斷迴圈次數、金鑰遮蔽次數，以及不包含任何明文內容的 SHA-256 稽核雜湊鏈收據。</li>
+  </ul>
+  <h2>3. 資料刪除權利</h2>
+  <p>您可隨時透過 <a href="https://github.com/EasonChao0625/gatemcp/issues">GitHub Issues</a> 申請立即刪除您的 API Key 與註冊 Email。</p>
+</body>
+</html>
