@@ -23,6 +23,15 @@
     "gatemcp"
   ],
   "license": "MIT",
+  "homepage": "https://gatemcp-landing.pages.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EasonChao0625/gatemcp.git",
+    "directory": "packages/audit-cli"
+  },
+  "bugs": {
+    "url": "https://github.com/EasonChao0625/gatemcp/issues"
+  },
   "engines": {
     "node": ">=18.18.0"
   },
