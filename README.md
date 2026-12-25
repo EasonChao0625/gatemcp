@@ -4,10 +4,12 @@
 
 [![CI](https://github.com/EasonChao0625/gatemcp/actions/workflows/ci.yml/badge.svg)](https://github.com/EasonChao0625/gatemcp/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/gatemcp-audit)](https://www.npmjs.com/package/gatemcp-audit)
+[![Glama MCP](https://glama.ai/mcp/servers/EasonChao0625/gatemcp/badge)](https://glama.ai/mcp/servers/EasonChao0625/gatemcp)
 [![Zero Dependencies](https://img.shields.io/badge/CLI-zero--dependencies-blue)](#quick-start)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
 - **Live Website & Instant Free API Key (5,000 req/day)**: https://gatemcp-landing.pages.dev
+- **Glama MCP Listing**: https://glama.ai/mcp/servers/EasonChao0625/gatemcp
 - **Live Edge Proxy Health**: https://gatemcp-proxy.gatemcp-eason.workers.dev/v1/health
 - **npm Package**: https://www.npmjs.com/package/gatemcp-audit
 - **Questions / Bug Reports**: [Open a GitHub Issue](https://github.com/EasonChao0625/gatemcp/issues)
