@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MCP Security Audit Workbench — GateMCP</title>
-  <meta name="description" content="Instant, local, transparent audit for Model Context Protocol (MCP) configurations. Zero data uploaded, open-source rules, full unblurred remediation config." />
+  <title>Step 2: Free MCP Check — GateMCP</title>
+  <meta name="description" content="Select your MCP setup or paste mcp.json to generate an instant, transparent security report locally in your browser." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -26,144 +26,87 @@
 
       <div class="nav-actions">
         <a href="./zh-TW/try.html" class="btn btn-ghost btn-sm" lang="zh-Hant">繁體中文</a>
-        <a href="https://github.com/EasonChao0625/gatemcp/blob/main/packages/audit-cli/src/scanner.mjs" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">View Source</a>
         <a href="./index.html" class="btn btn-secondary btn-sm">← Overview</a>
       </div>
     </div>
   </header>
 
   <main class="trial-main">
-    <div class="container">
-      <div class="trial-breadcrumb">
-        <a href="./index.html">GateMCP</a>
-        <span>/</span>
-        <span>Audit Workbench</span>
+    <div class="container" style="max-width: 780px;">
+      <div class="flow-steps" aria-label="Progress">
+        <span class="flow-step done">1. Overview</span>
+        <span>→</span>
+        <span class="flow-step current">2. Free Check</span>
+        <span>→</span>
+        <span class="flow-step">3. Report &amp; Plan</span>
       </div>
 
       <section class="trial-card">
         <div class="trial-header">
-          <p class="eyebrow">Open-Source Rules · 100% Local in Browser</p>
-          <h1>MCP Configuration Audit Workbench</h1>
-          <p class="section-sub">Check your setup against the same rules published in our MIT-licensed npm package (<code>gatemcp-audit</code>). Results update instantaneously in your browser—nothing is uploaded or hidden behind a paywall.</p>
+          <p class="eyebrow">Step 2 · 100% Local in Browser</p>
+          <h1>Tell us about your MCP setup</h1>
+          <p class="section-sub">Check what applies below (or paste your <code>mcp.json</code>). Nothing leaves your device—next page shows your real score and exact rule findings.</p>
         </div>
 
-        <div class="wb-grid">
-          <!-- Left: Inputs -->
-          <div class="wb-panel">
-            <div class="wb-panel-title">
-              <span>1. Architecture Checklist</span>
-            </div>
-
-            <div class="wb-checks">
-              <label class="wb-check">
-                <input type="checkbox" id="chk-loop" />
-                <div>
-                  <strong>Agents run without a retry loop cap</strong>
-                  <span>No per-session 429 circuit breaker in front of MCP tool calls.</span>
-                </div>
-              </label>
-
-              <label class="wb-check">
-                <input type="checkbox" id="chk-secret" />
-                <div>
-                  <strong>Third-party or unpinned MCP plugins</strong>
-                  <span>Uses community <code>npx</code> servers near live API keys or tokens.</span>
-                </div>
-              </label>
-
-              <label class="wb-check">
-                <input type="checkbox" id="chk-wallet" />
-                <div>
-                  <strong>Payment, billing, or wallet tools enabled</strong>
-                  <span>Tools can initiate charges, transfers, or signed transactions.</span>
-                </div>
-              </label>
-            </div>
-
-            <div class="wb-spend">
-              <div class="slider-header" style="margin-bottom: 6px;">
-                <label for="wb-spend" class="slider-label" style="font-size: 0.85rem;">Monthly AI / API spend (USD)</label>
-                <span class="slider-value" id="wb-spend-label" style="font-size: 1.05rem;">$50</span>
+        <form id="try-check-form">
+          <div class="wb-checks">
+            <label class="wb-check">
+              <input type="checkbox" id="chk-loop" />
+              <div>
+                <strong>Agents run without a retry loop cap</strong>
+                <span>No per-session 429 circuit breaker in front of MCP tool calls.</span>
               </div>
-              <input type="range" id="wb-spend" class="range" min="10" max="500" step="10" value="50" />
-            </div>
+            </label>
 
-            <div style="margin-top: 16px;">
-              <div class="wb-panel-title">
-                <span>2. Optional: Paste mcp.json</span>
-                <span style="font-weight: 500; color: var(--ink-3); font-size: 0.75rem;">0 bytes uploaded</span>
+            <label class="wb-check">
+              <input type="checkbox" id="chk-secret" />
+              <div>
+                <strong>Third-party or unpinned MCP plugins</strong>
+                <span>Uses community <code>npx</code> servers near live API keys or tokens.</span>
               </div>
-              <textarea id="wb-json" class="scanner-textarea" style="min-height: 140px; border-radius: 8px; border: 1px solid var(--border-dark);" placeholder='{"mcpServers": { ... }}'></textarea>
-            </div>
-          </div>
+            </label>
 
-          <!-- Right: Live Transparent Report -->
-          <div>
-            <div class="audit-summary-bar" id="audit-summary" aria-live="polite"></div>
-            <div class="rule-table" id="rule-table"></div>
-            <div class="transparency-note">
-              <span>Scoring rules are open-source and verifiable. No artificial delays or inflated estimates.</span>
-              <a href="https://github.com/EasonChao0625/gatemcp/blob/main/packages/audit-cli/src/scanner.mjs" target="_blank" rel="noopener">Inspect scanner.mjs →</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Unblurred Full Remediation Config + Managed Hosting Option -->
-        <div class="remediation-card">
-          <div class="remediation-head">
-            <strong>Recommended Remediation Config (Free &amp; Unblurred)</strong>
-            <button type="button" class="copy-icon-btn" id="copy-patch-btn">Copy JSON</button>
-          </div>
-
-          <div class="remediation-body">
-            <pre class="remediation-code"><code id="remediation-code"></code></pre>
-
-            <div class="managed-upgrade">
-              <h3>Optional: Managed Edge Proxy</h3>
-              <p>You can self-enforce the schema rules above for free with our MIT CLI. If you want hosted Cloudflare Workers loop-breaking, RAM secret scrubbing, and daily quotas without running infrastructure:</p>
-
-              <form id="wb-signup-form" class="form-stack">
-                <div class="field">
-                  <label for="wb-email">Email</label>
-                  <input id="wb-email" type="email" required placeholder="you@company.com" />
-                </div>
-                <div class="field">
-                  <label for="wb-plan">Plan</label>
-                  <select id="wb-plan">
-                    <option value="free">Free — 5,000 req/day (instant API key)</option>
-                    <option value="pro">Pro — $29/mo (waitlist + instant Free key)</option>
-                    <option value="team">Team — $99/mo (waitlist + instant Free key)</option>
-                  </select>
-                </div>
-                <button type="submit" id="wb-signup-btn" class="btn btn-primary">Create Free API Key</button>
-              </form>
-              <div id="wb-error" class="form-error"></div>
-              <div id="wb-success" class="form-success">
-                <strong id="wb-msg"></strong>
-                <div class="issued-key-row">
-                  <code id="wb-key"></code>
-                  <button type="button" class="copy-icon-btn" onclick="navigator.clipboard.writeText(document.getElementById('wb-key').textContent); this.textContent='Copied';">Copy</button>
-                </div>
+            <label class="wb-check">
+              <input type="checkbox" id="chk-wallet" />
+              <div>
+                <strong>Payment, billing, or wallet tools enabled</strong>
+                <span>Tools can initiate charges, transfers, or signed transactions.</span>
               </div>
-            </div>
+            </label>
           </div>
-        </div>
+
+          <div class="wb-spend" style="margin-bottom: 18px;">
+            <div class="slider-header" style="margin-bottom: 6px;">
+              <label for="wb-spend" class="slider-label" style="font-size: 0.88rem;">Monthly AI / API spend (USD)</label>
+              <span class="slider-value" id="wb-spend-label" style="font-size: 1.1rem;">$50</span>
+            </div>
+            <input type="range" id="wb-spend" class="range" min="10" max="500" step="10" value="50" />
+          </div>
+
+          <details style="margin-bottom: 24px;">
+            <summary style="cursor: pointer; font-size: 0.86rem; font-weight: 600; color: var(--brand); margin-bottom: 10px;">
+              + Optional: Paste your mcp.json for exact line-level rules (0 bytes uploaded)
+            </summary>
+            <textarea id="wb-json" class="scanner-textarea" style="min-height: 150px; border-radius: 8px; border: 1px solid var(--border-dark);" placeholder='{"mcpServers": { ... }}'></textarea>
+          </details>
+
+          <button type="submit" class="btn btn-primary btn-lg">Generate My Report →</button>
+        </form>
       </section>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>© 2026 GateMCP · MIT-licensed CLI · Zero payload logging.</div>
+      <div>© 2026 GateMCP · Open-source MIT rules.</div>
       <div class="footer-links">
         <a href="./index.html">Overview</a>
         <a href="./zh-TW/try.html" lang="zh-Hant">繁體中文</a>
         <a href="https://github.com/EasonChao0625/gatemcp" target="_blank" rel="noopener">GitHub</a>
-        <a href="./privacy.html">Privacy</a>
       </div>
     </div>
   </footer>
 
-  <script src="./try.js"></script>
+  <script src="./flow.js"></script>
 </body>
 </html>

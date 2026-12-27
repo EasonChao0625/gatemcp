@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>GateMCP — Zero-Logging Security &amp; Loop Firewall for MCP</title>
-  <meta name="description" content="Stop 93.88x OverServe billing loops, covert credential exfiltration, and unauthorized wallet calls across Model Context Protocol (MCP) servers. Zero-dependency CLI + Cloudflare edge firewall." />
+  <title>GateMCP — Zero-Logging Security &amp; Loop Breaker for MCP</title>
+  <meta name="description" content="Check your Model Context Protocol (MCP) configuration in seconds. Open-source MIT CLI + Cloudflare Edge loop breaker and in-RAM secret scrubber." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -25,30 +25,27 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#architecture">Architecture</a>
-        <a href="#scanner">Scanner</a>
-        <a href="#calculator">Calculator</a>
-        <a href="#integrate">Integrate</a>
-        <a href="#pricing">Pricing</a>
+        <a href="./try.html">Free Check</a>
+        <a href="./report.html">Plans</a>
+        <a href="https://github.com/EasonChao0625/gatemcp" target="_blank" rel="noopener">Source (MIT)</a>
       </nav>
 
       <div class="nav-actions">
         <a href="./zh-TW/index.html" class="btn btn-ghost btn-sm" lang="zh-Hant">繁體中文</a>
-        <a href="https://github.com/EasonChao0625/gatemcp" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">GitHub</a>
-        <a href="#signup" class="btn btn-primary btn-sm">Get Free API Key</a>
+        <a href="./try.html" class="btn btn-primary btn-sm">Start Free Check →</a>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- Concise Focused Entry (No long scrolling brochure) -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow">Open-Source MCP Security Layer</p>
+          <p class="eyebrow">Step 1 of 3 · Open-Source MCP Security</p>
           <h1>Zero-logging loop breaker and secret scrubber for MCP.</h1>
           <p class="hero-lead">
-            Inspect your Model Context Protocol configs locally with our MIT CLI, or deploy a lightweight Cloudflare edge proxy to halt OverServe retry loops and redact leaked credentials in RAM.
+            Inspect your Model Context Protocol configs locally in 10 seconds with our MIT rules, see what passes or fails, and only upgrade if you want hosted Cloudflare edge enforcement.
           </p>
 
           <div class="hero-scenarios" aria-label="Common audit scenarios">
@@ -67,13 +64,8 @@
           </div>
 
           <div class="hero-ctas">
-            <a href="./try.html" class="btn btn-primary btn-lg">Open Audit Workbench →</a>
+            <a href="./try.html" class="btn btn-primary btn-lg">Start Free Check →</a>
             <a href="https://github.com/EasonChao0625/gatemcp" class="btn btn-secondary btn-lg" target="_blank" rel="noopener">View Source (MIT)</a>
-          </div>
-
-          <div class="cli-pill" aria-label="Quick audit command">
-            <code><span class="cli-prompt">$</span>npx gatemcp-audit --demo</code>
-            <button type="button" class="copy-icon-btn" onclick="copyText('npx gatemcp-audit --demo', this)">Copy</button>
           </div>
 
           <div class="hero-meta">
@@ -81,13 +73,12 @@
               <span class="status-dot" aria-hidden="true"></span>
               <span id="live-edge-status">Checking edge status…</span>
             </span>
-            <span>MIT CLI · Provenance verified</span>
-            <span>Fail-open supported</span>
+            <span>No signup required to test</span>
           </div>
         </div>
 
-        <!-- Playable Dark Simulator -->
-        <div class="sim-window" id="simulator" aria-label="Interactive OverServe 15-call simulator">
+        <!-- Compact Live Replay Preview -->
+        <div class="sim-window" id="simulator" aria-label="Interactive OverServe 15-call preview">
           <div class="sim-chrome">
             <div class="sim-dots" aria-hidden="true"><span></span><span></span><span></span></div>
             <div class="sim-title">overserve-15x-replay.log</div>
@@ -116,7 +107,7 @@
             <div class="sim-log" id="sim-log" aria-live="polite"></div>
 
             <div class="sim-footer">
-              <span class="sim-note">Live client-side replay · identical to CLI <code>--demo</code></span>
+              <span class="sim-note">Matches CLI <code>--demo</code></span>
               <button type="button" class="sim-run-btn" id="sim-run-btn">Replay 15 calls</button>
             </div>
           </div>
@@ -124,306 +115,51 @@
       </div>
     </section>
 
-    <!-- Proof Strip -->
-    <section class="proof-strip" aria-label="Key security benchmarks">
+    <!-- Crisp 4-metric proof bar -->
+    <section class="proof-strip" aria-label="Research benchmarks">
       <div class="container proof-grid">
         <div class="proof-item">
           <div class="proof-num">93.88x</div>
-          <div class="proof-desc">Peak billing amplification from unchecked MCP loops</div>
-        </div>
-        <div class="proof-item">
-          <div class="proof-num">99.2%</div>
-          <div class="proof-desc">Duplicate tool calls halted by edge circuit breaker</div>
+          <div class="proof-desc">Peak loop amplification (arXiv:2611.14808)</div>
         </div>
         <div class="proof-item">
           <div class="proof-num">0.6ms</div>
-          <div class="proof-desc">Median Cloudflare edge inspection overhead</div>
+          <div class="proof-desc">Edge inspection overhead</div>
         </div>
         <div class="proof-item">
           <div class="proof-num">0 bytes</div>
-          <div class="proof-desc">Prompt payloads or secrets retained on disk</div>
+          <div class="proof-desc">Prompts or secrets logged</div>
+        </div>
+        <div class="proof-item">
+          <div class="proof-num">MIT</div>
+          <div class="proof-desc">Open-source CLI with npm provenance</div>
         </div>
       </div>
     </section>
 
-    <!-- Research-grounded Architecture -->
-    <section class="section" id="architecture">
+    <!-- Clean Next Step Bar -->
+    <section class="section" style="border-bottom: none; padding: 48px 0;">
       <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">Defense-in-Depth</p>
-          <h2>Built directly from three 2026 agent-security papers.</h2>
-          <p class="section-sub">Every rule in GateMCP maps to a documented MCP failure mode—verifiable locally with our zero-dependency CLI before sending a single request through the proxy.</p>
-        </div>
-
-        <div class="arch-grid">
-          <article class="arch-card">
-            <div class="arch-index">01 · CIRCUIT BREAKER</div>
-            <h3>OverServe Loop Trip</h3>
-            <p>Detects identical or near-identical <code>tools/call</code> bursts per session window and responds with HTTP 429 before runaway retries compound into 93.88x API invoices.</p>
-            <a href="https://arxiv.org/abs/2611.14808" class="paper-link" target="_blank" rel="noopener">arXiv:2611.14808 · OverServe →</a>
-          </article>
-
-          <article class="arch-card">
-            <div class="arch-index">02 · RAM SCRUBBING</div>
-            <h3>Covert Secret Redaction</h3>
-            <p>Scans inbound and outbound JSON-RPC frames in volatile memory to mask API keys, bearer tokens, and private keys before tool responses return to the model context.</p>
-            <a href="https://arxiv.org/abs/2612.02513" class="paper-link" target="_blank" rel="noopener">arXiv:2612.02513 · MCP Exfiltration →</a>
-          </article>
-
-          <article class="arch-card">
-            <div class="arch-index">03 · AUTHORITY CLOSURE</div>
-            <h3>Wallet &amp; Spend Guard</h3>
-            <p>Identifies payment and signing tools (<code>send_usdc_payment</code>, transfers, approvals) lacking explicit spend caps and attaches cryptographic hash-chain receipts to every decision.</p>
-            <a href="https://arxiv.org/abs/2611.24989" class="paper-link" target="_blank" rel="noopener">arXiv:2611.24989 · Wallet Closure →</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Zero-Install Browser mcp.json Scanner -->
-    <section class="section" id="scanner">
-      <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">Try It Now · Zero Install</p>
-          <h2>Scan your <code>mcp.json</code> right in the browser.</h2>
-          <p class="section-sub">Runs the exact same rules as <code>gatemcp-audit</code> locally in your browser RAM. No files are uploaded, logged, or sent to any server.</p>
-        </div>
-
-        <div class="scanner-layout">
-          <div class="scanner-editor-card">
-            <div class="scanner-toolbar">
-              <span class="scanner-toolbar-title">claude_desktop_config.json / mcp.json</span>
-              <div class="scanner-samples">
-                <button type="button" class="sample-btn" id="scan-sample-vuln">Vulnerable sample</button>
-                <button type="button" class="sample-btn" id="scan-sample-safe">Safe sample</button>
-                <button type="button" class="sample-btn" id="scan-clear-btn">Clear</button>
-              </div>
-            </div>
-            <textarea id="scan-input" class="scanner-textarea" spellcheck="false" aria-label="Paste your MCP JSON configuration"></textarea>
-            <div class="scanner-actions">
-              <span class="scanner-privacy">🔒 100% local in-browser · 0 bytes uploaded</span>
-              <button type="button" class="btn btn-brand btn-sm" id="scan-run-btn">Scan config locally</button>
-            </div>
-          </div>
-
-          <div class="scanner-report" id="scan-report-body" aria-live="polite"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Exposure Calculator -->
-    <section class="section" id="calculator">
-      <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">Cost Exposure</p>
-          <h2>Estimate what one stuck retry loop could cost.</h2>
-          <p class="section-sub">Based on the 93.88x worst-case amplification factor measured in OverServe research.</p>
-        </div>
-
-        <div class="calc-layout">
+        <div class="entry-next-bar">
           <div>
-            <div class="slider-header">
-              <label for="spend-slider" class="slider-label">Normal monthly LLM / MCP spend</label>
-              <span class="slider-value" id="spend-label">$50</span>
-            </div>
-            <input type="range" id="spend-slider" class="range" min="10" max="500" step="10" value="50" />
-            <div class="range-ticks">
-              <span>$10</span>
-              <span>$100</span>
-              <span>$250</span>
-              <span>$500</span>
-            </div>
+            <h2>Ready to check your own MCP setup?</h2>
+            <p>Takes 10 seconds in your browser. Zero upload, clear rule-by-rule report on the next page.</p>
           </div>
-
-          <div class="calc-bars">
-            <div>
-              <div class="bar-row-top">
-                <span>Unprotected worst-case loop bill</span>
-                <span class="bar-row-val" id="exposed-val">$4,694 / mo</span>
-              </div>
-              <div class="bar-track">
-                <div class="bar-fill danger" style="width: 100%"></div>
-              </div>
-            </div>
-
-            <div>
-              <div class="bar-row-top">
-                <span>With GateMCP loop circuit breaker</span>
-                <span class="bar-row-val" id="capped-val">$50 / mo (+ $29 Pro)</span>
-              </div>
-              <div class="bar-track">
-                <div class="bar-fill ok" id="bar-capped" style="width: 4%"></div>
-              </div>
-            </div>
-
-            <div class="savings-callout">
-              <span>Max runaway spend prevented</span>
-              <strong id="saved-val">$4,644</strong>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Tabbed Integration -->
-    <section class="section" id="integrate">
-      <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">Drop-In Integration</p>
-          <h2>Protect any MCP server in one header change.</h2>
-          <p class="section-sub">Point your client at our Cloudflare edge endpoint, pass your upstream URL, and keep fail-open enabled so your agents stay resilient.</p>
-        </div>
-
-        <div class="code-panel">
-          <div class="code-tabs-bar">
-            <div class="code-tabs" role="tablist" aria-label="Code language">
-              <button type="button" class="code-tab active" data-lang="curl" role="tab">cURL</button>
-              <button type="button" class="code-tab" data-lang="node" role="tab">Node.js</button>
-              <button type="button" class="code-tab" data-lang="python" role="tab">Python</button>
-              <button type="button" class="code-tab" data-lang="cli" role="tab">CLI Audit</button>
-            </div>
-            <button type="button" class="copy-icon-btn" id="copy-code-btn">Copy</button>
-          </div>
-          <pre class="code-pre"><code id="code-display"></code></pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- Pricing -->
-    <section class="section" id="pricing">
-      <div class="container">
-        <div class="section-header center">
-          <p class="eyebrow">Transparent Pricing</p>
-          <h2>Start free on the edge. Upgrade only when you scale.</h2>
-          <p class="section-sub">All plans keep zero-logging RAM scrubbing and MIT-licensed CLI audits.</p>
-
-          <div class="billing-switch" role="group" aria-label="Billing cycle">
-            <button type="button" class="billing-btn active" data-cycle="monthly">Monthly</button>
-            <button type="button" class="billing-btn" data-cycle="annual">Annual <span class="save-tag">−20%</span></button>
-          </div>
-        </div>
-
-        <div class="pricing-grid">
-          <article class="price-card">
-            <div class="price-tier">Free</div>
-            <div class="price-amount" data-price-monthly="0" data-price-annual="0">$0<span> / mo</span></div>
-            <p class="price-desc">Instant self-serve key for solo builders.</p>
-            <ul class="feature-list">
-              <li><span class="check-icon" aria-hidden="true">✓</span>5,000 protected calls / day</li>
-              <li><span class="check-icon" aria-hidden="true">✓</span>OverServe loop circuit breaker</li>
-              <li><span class="check-icon" aria-hidden="true">✓</span>In-RAM secret redaction</li>
-              <li><span class="check-icon" aria-hidden="true">✓</span>Unlimited CLI audits &amp; SVG badges</li>
-            </ul>
-            <a href="#signup" class="btn btn-secondary" onclick="selectPlan('free')">Get Free Key</a>
-          </article>
-
-          <article class="price-card featured">
-            <div class="price-tier">Pro <span class="tier-tag">Popular</span></div>
-            <div class="price-amount" data-price-monthly="29" data-price-annual="23">$29<span> / mo</span></div>
-            <p class="price-desc">For production agents with real API budgets.</p>
-            <ul class="feature-list">
-              <li><span class="check-icon" aria-hidden="true">✓</span>250,000 calls / month</li>
-              <li><span class="check-icon" aria-hidden="true">✓</span>Custom per-tool burst thresholds</li>
-              <li><span class="check-icon" aria-hidden="true">✓</span>Signed hash-chain receipt export</li>
-              <li><span class="check-icon" aria-hidden="true">✓</span>Priority GitHub support</li>
-            </ul>
-            <a href="#signup" class="btn btn-brand" onclick="selectPlan('pro')">Reserve Pro Access</a>
-          </article>
-
-          <article class="price-card">
-            <div class="price-tier">Team</div>
-            <div class="price-amount" data-price-monthly="99" data-price-annual="79">$99<span> / mo</span></div>
-            <p class="price-desc">Multi-agent workspaces &amp; shared policy.</p>
-            <ul class="feature-list">
-              <li><span class="check-icon" aria-hidden="true">✓</span>2,000,000 calls / month</li>
-              <li><span class="check-icon" aria-hidden="true">✓</span>Dedicated namespace &amp; KV isolation</li>
-              <li><span class="check-icon" aria-hidden="true">✓</span>Wallet closure policy enforcement</li>
-              <li><span class="check-icon" aria-hidden="true">✓</span>Team audit report history</li>
-            </ul>
-            <a href="#signup" class="btn btn-secondary" onclick="selectPlan('team')">Reserve Team Access</a>
-          </article>
-
-          <article class="price-card">
-            <div class="price-tier">x402</div>
-            <div class="price-amount">$0.05<span> / audit</span></div>
-            <p class="price-desc">Machine-to-machine Base USDC pay-per-call.</p>
-            <ul class="feature-list">
-              <li><span class="check-icon" aria-hidden="true">✓</span>HTTP 402 protocol native</li>
-              <li><span class="check-icon" aria-hidden="true">✓</span>No account or credit card required</li>
-              <li><span class="check-icon" aria-hidden="true">✓</span>Instant JSON security report</li>
-              <li><span class="check-icon" aria-hidden="true">✓</span>Settlement endpoint live on edge</li>
-            </ul>
-            <a href="https://gatemcp-proxy.gatemcp-eason.workers.dev/v1/audit/x402" class="btn btn-secondary" target="_blank" rel="noopener">Inspect HTTP 402</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Instant Signup -->
-    <section class="section" id="signup">
-      <div class="container">
-        <div class="signup-wrap">
-          <div>
-            <p class="eyebrow">Instant Provisioning</p>
-            <h2>Get your API key in under 10 seconds.</h2>
-            <p class="section-sub">No credit card. No waiting list for Free tier. Key works immediately on our Cloudflare Workers edge proxy.</p>
-
-            <div class="trust-points">
-              <div>✓ 5,000 free protected requests every day</div>
-              <div>✓ Zero payload logging — secrets scrubbed in volatile RAM</div>
-              <div>✓ Transparent open-source CLI published with npm OIDC provenance</div>
-            </div>
-          </div>
-
-          <div>
-            <form id="signup-form" class="form-stack">
-              <div class="field">
-                <label for="signup-email">Work or developer email</label>
-                <input id="signup-email" type="email" required placeholder="you@company.com" autocomplete="email" />
-              </div>
-
-              <div class="field">
-                <label for="signup-plan">Plan interest</label>
-                <select id="signup-plan">
-                  <option value="free">Free — Instant API key (5,000 req/day)</option>
-                  <option value="pro">Pro — Priority access ($29/mo) + instant Free key</option>
-                  <option value="team">Team — Priority access ($99/mo) + instant Free key</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="signup-usecase">What MCP server are you protecting? (optional)</label>
-                <input id="signup-usecase" type="text" placeholder="e.g. Claude Desktop, Cursor, internal billing agent" />
-              </div>
-
-              <button type="submit" id="signup-btn" class="btn btn-primary btn-lg">Generate Free API Key</button>
-            </form>
-
-            <div id="signup-error" class="form-error" role="alert"></div>
-
-            <div id="signup-result" class="form-success" aria-live="polite">
-              <strong id="result-msg"></strong>
-              <div class="issued-key-row">
-                <code id="issued-key"></code>
-                <button type="button" class="copy-icon-btn" onclick="copyText(document.getElementById('issued-key').textContent, this)">Copy Key</button>
-              </div>
-              <pre class="code-pre" style="border-radius: 8px; padding: 14px; font-size: 0.78rem;"><code id="issued-curl"></code></pre>
-            </div>
-          </div>
+          <a href="./try.html" class="btn btn-brand btn-lg">Step 2: Free Check →</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" style="border-top: 1px solid var(--border);">
     <div class="container footer-inner">
       <div>© 2026 GateMCP · Zero-logging MCP security layer.</div>
       <div class="footer-links">
+        <a href="./try.html">Free Check</a>
         <a href="./zh-TW/index.html" lang="zh-Hant">繁體中文</a>
         <a href="./terms.html">Terms</a>
         <a href="./privacy.html">Privacy</a>
-        <a href="./refund.html">Refund</a>
-        <a href="https://github.com/EasonChao0625/gatemcp/issues" target="_blank" rel="noopener">Support (Issues)</a>
+        <a href="https://github.com/EasonChao0625/gatemcp/issues" target="_blank" rel="noopener">Issues</a>
       </div>
     </div>
   </footer>
