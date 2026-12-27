@@ -26,6 +26,7 @@
 
       <nav class="nav-links" aria-label="主導覽">
         <a href="#architecture">防護架構</a>
+        <a href="#scanner">即時健檢</a>
         <a href="#calculator">風險試算</a>
         <a href="#integrate">快速整合</a>
         <a href="#pricing">方案定價</a>
@@ -160,6 +161,37 @@
             <p>辨識缺乏支出上限的付款或簽章工具（如 <code>send_usdc_payment</code>），並為每次決策附上雜湊鏈稽核收據。</p>
             <a href="https://arxiv.org/abs/2611.24989" class="paper-link" target="_blank" rel="noopener">arXiv:2611.24989 · 錢包授權邊界論文 →</a>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zero-Install Browser mcp.json Scanner -->
+    <section class="section" id="scanner">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">免安裝立即測試</p>
+          <h2>把您的 <code>mcp.json</code> 貼上，1 秒算出風險分數。</h2>
+          <p class="section-sub">內建與 <code>gatemcp-audit</code> CLI 完全相同的檢測規則，全程在您的瀏覽器記憶體內執行，<strong>不會上傳任何內容</strong>。</p>
+        </div>
+
+        <div class="scanner-layout">
+          <div class="scanner-editor-card">
+            <div class="scanner-toolbar">
+              <span class="scanner-toolbar-title">claude_desktop_config.json / mcp.json</span>
+              <div class="scanner-samples">
+                <button type="button" class="sample-btn" id="scan-sample-vuln">載入脆弱範例</button>
+                <button type="button" class="sample-btn" id="scan-sample-safe">載入安全範例</button>
+                <button type="button" class="sample-btn" id="scan-clear-btn">清空</button>
+              </div>
+            </div>
+            <textarea id="scan-input" class="scanner-textarea" spellcheck="false" aria-label="貼上您的 MCP JSON 設定檔"></textarea>
+            <div class="scanner-actions">
+              <span class="scanner-privacy">🔒 100% 瀏覽器本地執行 · 上傳 0 bytes</span>
+              <button type="button" class="btn btn-brand btn-sm" id="scan-run-btn">立即本地掃描</button>
+            </div>
+          </div>
+
+          <div class="scanner-report" id="scan-report-body" aria-live="polite"></div>
         </div>
       </div>
     </section>

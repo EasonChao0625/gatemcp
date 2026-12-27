@@ -26,6 +26,7 @@
 
       <nav class="nav-links" aria-label="Primary">
         <a href="#architecture">Architecture</a>
+        <a href="#scanner">Scanner</a>
         <a href="#calculator">Calculator</a>
         <a href="#integrate">Integrate</a>
         <a href="#pricing">Pricing</a>
@@ -160,6 +161,37 @@
             <p>Identifies payment and signing tools (<code>send_usdc_payment</code>, transfers, approvals) lacking explicit spend caps and attaches cryptographic hash-chain receipts to every decision.</p>
             <a href="https://arxiv.org/abs/2611.24989" class="paper-link" target="_blank" rel="noopener">arXiv:2611.24989 · Wallet Closure →</a>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zero-Install Browser mcp.json Scanner -->
+    <section class="section" id="scanner">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Try It Now · Zero Install</p>
+          <h2>Scan your <code>mcp.json</code> right in the browser.</h2>
+          <p class="section-sub">Runs the exact same rules as <code>gatemcp-audit</code> locally in your browser RAM. No files are uploaded, logged, or sent to any server.</p>
+        </div>
+
+        <div class="scanner-layout">
+          <div class="scanner-editor-card">
+            <div class="scanner-toolbar">
+              <span class="scanner-toolbar-title">claude_desktop_config.json / mcp.json</span>
+              <div class="scanner-samples">
+                <button type="button" class="sample-btn" id="scan-sample-vuln">Vulnerable sample</button>
+                <button type="button" class="sample-btn" id="scan-sample-safe">Safe sample</button>
+                <button type="button" class="sample-btn" id="scan-clear-btn">Clear</button>
+              </div>
+            </div>
+            <textarea id="scan-input" class="scanner-textarea" spellcheck="false" aria-label="Paste your MCP JSON configuration"></textarea>
+            <div class="scanner-actions">
+              <span class="scanner-privacy">🔒 100% local in-browser · 0 bytes uploaded</span>
+              <button type="button" class="btn btn-brand btn-sm" id="scan-run-btn">Scan config locally</button>
+            </div>
+          </div>
+
+          <div class="scanner-report" id="scan-report-body" aria-live="polite"></div>
         </div>
       </div>
     </section>
