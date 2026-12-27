@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>免費嚴格風險診斷 — GateMCP</title>
-  <meta name="description" content="免安裝 10 秒算出您的 MCP 實際暴露風險：93.88 倍爆帳單損失、年度累積風險、金鑰外洩機率與錢包扣款漏洞。" />
+  <title>MCP 安全檢測工作台 — GateMCP</title>
+  <meta name="description" content="透明、即時、開源可驗證的 MCP 設定檢測工具。全程瀏覽器本地執行，不隱藏修補設定、不造假進度條。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -26,6 +26,7 @@
 
       <div class="nav-actions">
         <a href="../try.html" class="btn btn-ghost btn-sm" lang="en">English</a>
+        <a href="https://github.com/EasonChao0625/gatemcp/blob/main/packages/audit-cli/src/scanner.mjs" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">查看原始碼</a>
         <a href="./index.html" class="btn btn-secondary btn-sm">← 回首頁</a>
       </div>
     </div>
@@ -33,154 +34,115 @@
 
   <main class="trial-main">
     <div class="container">
-      <div class="trial-stepper" aria-label="診斷進度">
-        <span class="step-pill active" id="step-pill-1">1. 勾選風險條件</span>
-        <span class="step-pill" id="step-pill-2">2. 嚴格壓力稽核</span>
-        <span class="step-pill" id="step-pill-3">3. 判決與升級解鎖</span>
+      <div class="trial-breadcrumb">
+        <a href="./index.html">GateMCP</a>
+        <span>/</span>
+        <span>安全檢測工作台</span>
       </div>
 
-      <!-- Step 1: Quick Interactive Setup -->
-      <section class="trial-card" id="trial-setup-card">
+      <section class="trial-card">
         <div class="trial-header">
-          <p class="eyebrow">免費試用 · 嚴格無灌水診斷</p>
-          <h1>直接算給你看：你現在的 AI 代理到底冒多大風險？</h1>
-          <p class="section-sub">勾選符合你現況的項目。我們不打同情分，所有未防護缺口都會直接用最嚴苛的極端損失計算。</p>
+          <p class="eyebrow">開源規則 · 100% 瀏覽器本地執行</p>
+          <h1>MCP 設定安全檢測工作台</h1>
+          <p class="section-sub">採用與 MIT 開源套件（<code>gatemcp-audit</code>）完全相同的規則。勾選或貼上設定後結果<strong>立即更新</strong>，沒有假進度條，也不會把修補方式鎖起來。</p>
         </div>
 
-        <div class="trial-q-grid">
-          <button type="button" class="trial-toggle-card selected" data-risk="loop" aria-pressed="true">
-            <div class="trial-toggle-top">
-              <span>沒有迴圈熔斷上限</span>
-              <span class="trial-check-box">✓</span>
+        <div class="wb-grid">
+          <!-- Left: Inputs -->
+          <div class="wb-panel">
+            <div class="wb-panel-title">
+              <span>1. 架構自我檢查</span>
             </div>
-            <p>AI 呼叫外部工具失敗或卡住時，會重複重試而沒有硬性中止機制。</p>
-          </button>
 
-          <button type="button" class="trial-toggle-card selected" data-risk="secret" aria-pressed="true">
-            <div class="trial-toggle-top">
-              <span>裝了第三方 MCP 外掛</span>
-              <span class="trial-check-box">✓</span>
+            <div class="wb-checks">
+              <label class="wb-check">
+                <input type="checkbox" id="chk-loop" />
+                <div>
+                  <strong>工具呼叫沒有迴圈熔斷上限</strong>
+                  <span>MCP 請求前方未配置 session 層級的 429 頻率限制。</span>
+                </div>
+              </label>
+
+              <label class="wb-check">
+                <input type="checkbox" id="chk-secret" />
+                <div>
+                  <strong>使用第三方或未鎖版本的 MCP 外掛</strong>
+                  <span>以社群 <code>npx</code> 套件執行，且環境中存在真實 API Key。</span>
+                </div>
+              </label>
+
+              <label class="wb-check">
+                <input type="checkbox" id="chk-wallet" />
+                <div>
+                  <strong>啟用付款、帳務或錢包簽章工具</strong>
+                  <span>Agent 可直接觸發扣款、轉帳或不可逆外部操作。</span>
+                </div>
+              </label>
             </div>
-            <p>有使用社群或未鎖版本的 <code>npx</code> MCP 伺服器，且環境中有真實 API Key。</p>
-          </button>
 
-          <button type="button" class="trial-toggle-card" data-risk="wallet" aria-pressed="false">
-            <div class="trial-toggle-top">
-              <span>涉及扣款或錢包操作</span>
-              <span class="trial-check-box"></span>
+            <div class="wb-spend">
+              <div class="slider-header" style="margin-bottom: 6px;">
+                <label for="wb-spend" class="slider-label" style="font-size: 0.85rem;">平常每月 AI / API 預算（USD）</label>
+                <span class="slider-value" id="wb-spend-label" style="font-size: 1.05rem;">$50</span>
+              </div>
+              <input type="range" id="wb-spend" class="range" min="10" max="500" step="10" value="50" />
             </div>
-            <p>AI 可以觸發帳務、Stripe、USDC 轉帳或其他不可逆的外部動作。</p>
-          </button>
-        </div>
 
-        <div class="trial-spend-row">
-          <div class="slider-header">
-            <label for="trial-spend" class="slider-label">您平常每月的 AI / API 預算（USD）</label>
-            <span class="slider-value" id="trial-spend-label">$50</span>
+            <div style="margin-top: 16px;">
+              <div class="wb-panel-title">
+                <span>2. 選填：貼上真實 mcp.json</span>
+                <span style="font-weight: 500; color: var(--ink-3); font-size: 0.75rem;">上傳 0 bytes</span>
+              </div>
+              <textarea id="wb-json" class="scanner-textarea" style="min-height: 140px; border-radius: 8px; border: 1px solid var(--border-dark);" placeholder='{"mcpServers": { ... }}'></textarea>
+            </div>
           </div>
-          <input type="range" id="trial-spend" class="range" min="10" max="500" step="10" value="50" />
-          <div class="range-ticks"><span>$10</span><span>$100</span><span>$250</span><span>$500</span></div>
-        </div>
 
-        <details class="trial-optional-box">
-          <summary>+ 選填：貼上你的真實 mcp.json 做逐行金鑰與規則掃描（100% 本地瀏覽器執行，不上傳）</summary>
-          <textarea id="trial-json" class="scanner-textarea" style="min-height: 150px; border-radius: 10px; border: 1px solid var(--border-strong);" placeholder='{"mcpServers": { ... }}'></textarea>
-        </details>
-
-        <button type="button" id="run-strict-audit" class="btn btn-primary btn-lg">立即執行嚴格免費診斷 →</button>
-      </section>
-
-      <!-- Step 2: Running Animation -->
-      <div class="trial-card trial-progress-wrap" id="trial-progress" aria-live="polite">
-        <p class="eyebrow">壓力測試中</p>
-        <h2 id="trial-progress-label" style="margin: 0;">正在壓力模擬 93.88 倍 OverServe 無限重試迴圈…</h2>
-        <div class="progress-bar-track"><div class="progress-bar-fill" id="trial-progress-bar"></div></div>
-      </div>
-
-      <!-- Step 3: Strict Verdict & Upgrade Gate -->
-      <section class="verdict-section" id="verdict-section">
-        <div class="verdict-banner">
-          <div class="verdict-grade" id="v-grade">F</div>
+          <!-- Right: Live Transparent Report -->
           <div>
-            <div class="verdict-kicker">嚴格風險判決 · 零寬鬆標準</div>
-            <h2 id="v-headline"></h2>
-            <p id="v-sub"></p>
-          </div>
-        </div>
-
-        <div class="verdict-metrics">
-          <div class="v-metric">
-            <div class="v-metric-label">單次迴圈極端爆帳單</div>
-            <div class="v-metric-val" id="vm-loop">$0</div>
-          </div>
-          <div class="v-metric">
-            <div class="v-metric-label">年度累積風險（3 次事故）</div>
-            <div class="v-metric-val" id="vm-year">$0</div>
-          </div>
-          <div class="v-metric">
-            <div class="v-metric-label">金鑰外洩風險等級</div>
-            <div class="v-metric-val warn" id="vm-secret">極高</div>
-          </div>
-          <div class="v-metric">
-            <div class="v-metric-label">未防護漏洞數量</div>
-            <div class="v-metric-val" id="vm-count">0</div>
-          </div>
-        </div>
-
-        <div class="trial-card" style="padding: 28px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px; flex-wrap:wrap;">
-            <h3 style="margin:0;">暴露風險清單（免費診斷摘要）</h3>
-            <button type="button" id="rerun-audit-btn" class="btn btn-secondary btn-sm">重新調整條件</button>
-          </div>
-          <div class="findings-list" id="v-findings-list" style="max-height:none;"></div>
-        </div>
-
-        <!-- Locked Hardened Fix Patch + Upgrade CTA -->
-        <div class="paywall-box">
-          <div class="paywall-preview" aria-hidden="true">
-{
-  "gatemcp_policy": {
-    "overserve_breaker": { "max_retries": 3, "window_sec": 30, "action": "429_BLOCK" },
-    "ram_secret_scrubber": { "patterns": ["openai", "anthropic", "aws", "hex_pk"], "log_bytes": 0 },
-    "wallet_closure": { "require_cap": true, "max_tx_usd": 5, "require_idempotency": true }
-  }
-}
-          </div>
-
-          <div class="paywall-overlay">
-            <div>
-              <p class="eyebrow">想把上面所有漏洞一次修好？</p>
-              <h3>升級 Pro（$29/月），立刻解鎖自動修補與即時熔斷。</h3>
-              <p>免費版負責幫你揪出風險；完整的自動邊緣攔截規則、工具層級突波門檻與雜湊鏈稽核收據，需要升級付費方案才能持續防護。</p>
-              <ul class="paywall-list">
-                <li>✓ 可直接貼上使用的加固代理設定與規則</li>
-                <li>✓ 每月 250,000 次 Cloudflare 邊緣防護額度</li>
-                <li>✓ 429 迴圈熔斷 ＋ 揮發性記憶體金鑰即時抹除</li>
-              </ul>
+            <div class="audit-summary-bar" id="audit-summary" aria-live="polite"></div>
+            <div class="rule-table" id="rule-table"></div>
+            <div class="transparency-note">
+              <span>所有評分規則皆公開透明，不誇大事故次數，也不打假分數。</span>
+              <a href="https://github.com/EasonChao0625/gatemcp/blob/main/packages/audit-cli/src/scanner.mjs" target="_blank" rel="noopener">檢查 scanner.mjs 原始碼 →</a>
             </div>
+          </div>
+        </div>
 
-            <div>
-              <form id="trial-upgrade-form" class="form-stack">
+        <!-- Unblurred Full Remediation Config + Managed Hosting Option -->
+        <div class="remediation-card">
+          <div class="remediation-head">
+            <strong>建議修補設定（完全公開，免費複製）</strong>
+            <button type="button" class="copy-icon-btn" id="copy-patch-btn">複製 JSON</button>
+          </div>
+
+          <div class="remediation-body">
+            <pre class="remediation-code"><code id="remediation-code"></code></pre>
+
+            <div class="managed-upgrade">
+              <h3>選配：託管邊緣代理服務</h3>
+              <p>您可以免費使用 MIT 開源 CLI 自行落實上述檢查。如果不想自己維運熔斷代理，也可以免費開通 Cloudflare Workers 邊緣防護：</p>
+
+              <form id="wb-signup-form" class="form-stack">
                 <div class="field">
-                  <label for="upgrade-email">開發者或工作信箱</label>
-                  <input id="upgrade-email" type="email" required placeholder="you@company.com" />
+                  <label for="wb-email">電子信箱</label>
+                  <input id="wb-email" type="email" required placeholder="you@company.com" />
                 </div>
                 <div class="field">
-                  <label for="upgrade-plan">選擇方案</label>
-                  <select id="upgrade-plan">
-                    <option value="pro">Pro — $29/月（推薦完整自動防護）</option>
-                    <option value="team">Team — $99/月（多 Agent 與錢包管控）</option>
-                    <option value="free">Free — 先領沙盒測試 Key（每日 5,000 次）</option>
+                  <label for="wb-plan">選擇方案</label>
+                  <select id="wb-plan">
+                    <option value="free">Free — 每日 5,000 次（立即生效）</option>
+                    <option value="pro">Pro — $29/月（優先通知＋先送免費 Key）</option>
+                    <option value="team">Team — $99/月（優先通知＋先送免費 Key）</option>
                   </select>
                 </div>
-                <button type="submit" id="upgrade-btn" class="btn btn-brand btn-lg">預約 Pro 升級並先領免費 Key</button>
+                <button type="submit" id="wb-signup-btn" class="btn btn-primary">免費產生 API Key</button>
               </form>
-              <div id="upgrade-error" class="form-error"></div>
-              <div id="upgrade-success" class="form-success">
-                <strong id="upgrade-msg"></strong>
+              <div id="wb-error" class="form-error"></div>
+              <div id="wb-success" class="form-success">
+                <strong id="wb-msg"></strong>
                 <div class="issued-key-row">
-                  <code id="upgrade-key"></code>
-                  <button type="button" class="copy-icon-btn" onclick="navigator.clipboard.writeText(document.getElementById('upgrade-key').textContent); this.textContent='已複製';">複製</button>
+                  <code id="wb-key"></code>
+                  <button type="button" class="copy-icon-btn" onclick="navigator.clipboard.writeText(document.getElementById('wb-key').textContent); this.textContent='已複製';">複製</button>
                 </div>
               </div>
             </div>
@@ -192,11 +154,11 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>© 2026 GateMCP · 所有檢測 100% 在瀏覽器本地執行。</div>
+      <div>© 2026 GateMCP · MIT 開源 CLI · 零內容留存。</div>
       <div class="footer-links">
         <a href="./index.html">回首頁</a>
         <a href="../try.html" lang="en">English</a>
-        <a href="./terms.html">服務條款</a>
+        <a href="https://github.com/EasonChao0625/gatemcp" target="_blank" rel="noopener">GitHub</a>
         <a href="./privacy.html">隱私權政策</a>
       </div>
     </div>

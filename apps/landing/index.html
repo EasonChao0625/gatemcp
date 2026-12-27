@@ -45,27 +45,30 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow">MCP Security &amp; OverServe Firewall</p>
-          <h1>Could your AI agent drain your budget while you sleep?</h1>
+          <p class="eyebrow">Open-Source MCP Security Layer</p>
+          <h1>Zero-logging loop breaker and secret scrubber for MCP.</h1>
+          <p class="hero-lead">
+            Inspect your Model Context Protocol configs locally with our MIT CLI, or deploy a lightweight Cloudflare edge proxy to halt OverServe retry loops and redact leaked credentials in RAM.
+          </p>
 
-          <div class="hero-questions" aria-label="Common MCP risks — click to diagnose">
-            <a href="./try.html?q=loop" class="q-card">
-              <span class="q-card-text">Will a stuck retry loop trigger a 93x overnight API bill?</span>
-              <span class="q-card-cta">Fix it →</span>
+          <div class="hero-scenarios" aria-label="Common audit scenarios">
+            <a href="./try.html?q=loop" class="scenario-link">
+              <span class="scenario-tag">01 · LOOPS</span>
+              <span class="scenario-title">Check retry limits</span>
             </a>
-            <a href="./try.html?q=secret" class="q-card">
-              <span class="q-card-text">Can a 3rd-party MCP plugin silently read my API keys?</span>
-              <span class="q-card-cta">Check now →</span>
+            <a href="./try.html?q=secret" class="scenario-link">
+              <span class="scenario-tag">02 · SECRETS</span>
+              <span class="scenario-title">Audit API keys</span>
             </a>
-            <a href="./try.html?q=wallet" class="q-card">
-              <span class="q-card-text">What stops an autonomous agent from draining my wallet?</span>
-              <span class="q-card-cta">Audit risk →</span>
+            <a href="./try.html?q=wallet" class="scenario-link">
+              <span class="scenario-tag">03 · WALLETS</span>
+              <span class="scenario-title">Verify spend caps</span>
             </a>
           </div>
 
           <div class="hero-ctas">
-            <a href="./try.html" class="btn btn-primary btn-lg">One-Click Free Risk Audit →</a>
-            <a href="#scanner" class="btn btn-secondary btn-lg">Paste mcp.json</a>
+            <a href="./try.html" class="btn btn-primary btn-lg">Open Audit Workbench →</a>
+            <a href="https://github.com/EasonChao0625/gatemcp" class="btn btn-secondary btn-lg" target="_blank" rel="noopener">View Source (MIT)</a>
           </div>
 
           <div class="cli-pill" aria-label="Quick audit command">

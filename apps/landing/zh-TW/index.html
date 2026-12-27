@@ -45,27 +45,30 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow">MCP 安全與 OverServe 防爆帳單防火牆</p>
-          <h1>如果 AI 半夜卡住狂重試，醒來帳單會不會爆 93 倍？</h1>
+          <p class="eyebrow">開源 MCP 安全防護層</p>
+          <h1>專為 MCP 打造的迴圈熔斷與零留存金鑰防護。</h1>
+          <p class="hero-lead">
+            先用 MIT 開源 CLI 或瀏覽器工作台本地檢查設定檔，完全公開規則、不上傳任何資料；有需要再啟用 Cloudflare 邊緣代理攔截無限重試與外洩憑證。
+          </p>
 
-          <div class="hero-questions" aria-label="最常見的 3 大 MCP 疑慮，點擊立即診斷">
-            <a href="./try.html?q=loop" class="q-card">
-              <span class="q-card-text">AI 無限重試工具呼叫，真的會一晚燒光我的 API 額度嗎？</span>
-              <span class="q-card-cta">一鍵解決 →</span>
+          <div class="hero-scenarios" aria-label="常見檢查項目">
+            <a href="./try.html?q=loop" class="scenario-link">
+              <span class="scenario-tag">01 · LOOPS</span>
+              <span class="scenario-title">檢查重試上限</span>
             </a>
-            <a href="./try.html?q=secret" class="q-card">
-              <span class="q-card-text">裝了第三方 MCP 外掛，會不會偷偷把我的 API Key 讀走？</span>
-              <span class="q-card-cta">立即檢查 →</span>
+            <a href="./try.html?q=secret" class="scenario-link">
+              <span class="scenario-tag">02 · SECRETS</span>
+              <span class="scenario-title">掃描金鑰外洩</span>
             </a>
-            <a href="./try.html?q=wallet" class="q-card">
-              <span class="q-card-text">讓 AI 代理自己扣款或簽章，要怎麼避免一次轉空錢包？</span>
-              <span class="q-card-cta">評估風險 →</span>
+            <a href="./try.html?q=wallet" class="scenario-link">
+              <span class="scenario-tag">03 · WALLETS</span>
+              <span class="scenario-title">驗證扣款上限</span>
             </a>
           </div>
 
           <div class="hero-ctas">
-            <a href="./try.html" class="btn btn-primary btn-lg">一鍵免費診斷我的風險 →</a>
-            <a href="#scanner" class="btn btn-secondary btn-lg">貼上 mcp.json 掃描</a>
+            <a href="./try.html" class="btn btn-primary btn-lg">開啟檢測工作台 →</a>
+            <a href="https://github.com/EasonChao0625/gatemcp" class="btn btn-secondary btn-lg" target="_blank" rel="noopener">查看原始碼 (MIT)</a>
           </div>
 
           <div class="cli-pill" aria-label="快速檢測指令">
