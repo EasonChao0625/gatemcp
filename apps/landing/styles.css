@@ -432,7 +432,7 @@ html[lang="zh-Hant"] .hero h1 {
 .sim-body {
   padding: 18px 20px;
   font-family: var(--font-mono);
-  font-size: 0.79rem;
+  font-size: 0.72rem;
   line-height: 1.65;
 }
 
@@ -455,13 +455,15 @@ html[lang="zh-Hant"] .hero h1 {
   color: var(--ink-dark-muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 .sim-kpi-value {
-  font-size: 1.12rem;
+  font-size: 0.96rem;
   font-weight: 700;
   margin-top: 2px;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .sim-kpi-value.bad { color: #f87171; }
@@ -474,6 +476,7 @@ html[lang="zh-Hant"] .hero h1 {
   padding: 12px 14px;
   height: 178px;
   overflow-y: auto;
+  overflow-x: auto;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -482,7 +485,7 @@ html[lang="zh-Hant"] .hero h1 {
 .log-line {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   opacity: 0;
   transform: translateY(3px);
   animation: logIn 0.22s var(--ease) forwards;
@@ -512,9 +515,11 @@ html[lang="zh-Hant"] .hero h1 {
   border: 1px solid #334155;
   background: #1e293b;
   color: #ffffff;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: all 0.15s var(--ease);
 }
 
@@ -523,8 +528,12 @@ html[lang="zh-Hant"] .hero h1 {
 }
 
 .sim-note {
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   color: var(--ink-dark-muted);
+}
+
+.sim-note code {
+  white-space: nowrap;
 }
 
 /* Proof / Metrics Strip */

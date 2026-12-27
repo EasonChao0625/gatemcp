@@ -92,11 +92,11 @@
         line.className = 'log-line';
         const reqId = `rpc#${String(i).padStart(2, '0')}`;
         if (mode === 'unprotected') {
-          line.innerHTML = `<span><span class="log-tag-dim">${reqId}</span> check_job_status(job="42")</span><span class="log-tag-bad">200 OK · KEY LEAKED</span>`;
+          line.innerHTML = `<span><span class="log-tag-dim">${reqId}</span> check_status("42")</span><span class="log-tag-bad">200 OK · KEY LEAKED</span>`;
         } else if (i <= 3) {
-          line.innerHTML = `<span><span class="log-tag-dim">${reqId}</span> check_job_status(job="42")</span><span class="log-tag-ok">200 OK · [REDACTED] · 0.6ms</span>`;
+          line.innerHTML = `<span><span class="log-tag-dim">${reqId}</span> check_status("42")</span><span class="log-tag-ok">200 OK · [REDACTED] · 0.6ms</span>`;
         } else {
-          line.innerHTML = `<span><span class="log-tag-dim">${reqId}</span> check_job_status(job="42")</span><span class="log-tag-ok">429 BLOCKED · LOOP TRIP</span>`;
+          line.innerHTML = `<span><span class="log-tag-dim">${reqId}</span> check_status("42")</span><span class="log-tag-ok">429 BLOCKED · LOOP TRIP</span>`;
         }
         simLog.appendChild(line);
         simLog.scrollTop = simLog.scrollHeight;
